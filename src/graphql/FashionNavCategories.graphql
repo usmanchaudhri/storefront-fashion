@@ -1,0 +1,31 @@
+# Root categories and direct children for the fashion header Categories menu.
+query FashionNavCategories($womenSlug: String!, $apparelSlug: String!, $first: Int = 50) {
+	women: category(slug: $womenSlug) {
+		id
+		name
+		slug
+		children(first: $first) {
+			edges {
+				node {
+					id
+					name
+					slug
+				}
+			}
+		}
+	}
+	apparel: category(slug: $apparelSlug) {
+		id
+		name
+		slug
+		children(first: $first) {
+			edges {
+				node {
+					id
+					name
+					slug
+				}
+			}
+		}
+	}
+}

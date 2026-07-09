@@ -110,9 +110,10 @@ interface CartDrawerProps {
 		};
 	} | null;
 	channel: string;
+	className?: string;
 }
 
-export function CartDrawer({ checkoutId, lines, totalPrice, channel }: CartDrawerProps) {
+export function CartDrawer({ checkoutId, lines, totalPrice, channel, className }: CartDrawerProps) {
 	const { isOpen, closeCart } = useCart();
 	const [isPending, startTransition] = useTransition();
 
@@ -140,7 +141,7 @@ export function CartDrawer({ checkoutId, lines, totalPrice, channel }: CartDrawe
 
 	return (
 		<Sheet open={isOpen} onOpenChange={(open) => !open && closeCart()}>
-			<SheetContent side="right" className="flex flex-col p-0">
+			<SheetContent side="right" className={cn("flex flex-col p-0", className)}>
 				{/* Header */}
 				<SheetHeader className="justify-between border-b border-border px-6 py-4">
 					<div className="flex items-center gap-3">

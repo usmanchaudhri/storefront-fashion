@@ -7,6 +7,9 @@ import { Pagination } from "@/ui/components/pagination";
 import { SearchSort } from "./search-sort";
 import { SearchIcon } from "lucide-react";
 import { channelHref } from "@/lib/channel-path";
+import { isFashionTheme } from "@/lib/theme";
+import { FashionSearchResults } from "@/ui/components/themes/fashion/search/fashion-search-results";
+import { FashionSearchEmpty } from "@/ui/components/themes/fashion/search/fashion-search-empty";
 
 export const metadata = {
 	title: "Search products · Saleor Storefront example",
@@ -28,10 +31,18 @@ export default function Page(props: {
 	searchParams: Promise<SearchParams>;
 	params: Promise<{ channel: string }>;
 }) {
+	const fashion = isFashionTheme();
+
 	return (
-		<section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-			<Suspense fallback={<SearchSkeleton />}>
-				<SearchContent searchParams={props.searchParams} params={props.params} />
+		<section
+			className={
+				fashion
+					? "mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8"
+					: "mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
+			}
+		>
+			<Suspense fallback={<SearchSkeleton fashion={fashion} />}>
+				<SearchContent searchParams={props.searchParams} params={props.params} fashion={fashion} />
 			</Suspense>
 		</section>
 	);
@@ -43,9 +54,11 @@ export default function Page(props: {
 async function SearchContent({
 	searchParams: searchParamsPromise,
 	params: paramsPromise,
+	fashion,
 }: {
 	searchParams: Promise<SearchParams>;
 	params: Promise<{ channel: string }>;
+	fashion: boolean;
 }) {
 	const [searchParams, params] = await Promise.all([searchParamsPromise, paramsPromise]);
 
@@ -89,7 +102,47 @@ async function SearchContent({
 	const { products, pagination } = result;
 
 	if (pagination.totalCount === 0) {
-		return <EmptyState query={query} channel={params.channel} />;
+		return fashion ? (
+			<FashionSearchEmpty query={query} channel={params.channel} />
+		) : (
+			<EmptyState query={query} channel={params.channel} />
+		);
+	}
+
+	if (fashion) {
+		return (
+			<div className="fashion-search-page">
+				<div className="mb-6 flex flex-col gap-3 border-b border-border pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+					<div>
+						<p className="font-nav text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+							Search
+						</p>
+						<h1 className="mt-1 font-display text-xl font-medium italic text-foreground sm:text-2xl">
+							&ldquo;{query}&rdquo;
+						</h1>
+						<p className="mt-1 text-xs text-muted-foreground">
+							{pagination.totalCount} {pagination.totalCount === 1 ? "piece" : "pieces"} found
+						</p>
+					</div>
+					<SearchSort />
+				</div>
+
+				<FashionSearchResults products={products} channel={params.channel} />
+
+				{(pagination.hasNextPage || pagination.hasPreviousPage) && (
+					<div className="fashion-pagination pt-10">
+						<Pagination
+							pageInfo={{
+								hasNextPage: pagination.hasNextPage ?? false,
+								hasPreviousPage: pagination.hasPreviousPage ?? false,
+								startCursor: pagination.prevCursor,
+								endCursor: pagination.nextCursor,
+							}}
+						/>
+					</div>
+				)}
+			</div>
+		);
 	}
 
 	return (
@@ -127,7 +180,28 @@ async function SearchContent({
  * Search skeleton with delayed visibility.
  * Matches SearchResults/SearchResultCard dimensions to prevent layout shift.
  */
-function SearchSkeleton() {
+function SearchSkeleton({ fashion = false }: { fashion?: boolean }) {
+	if (fashion) {
+		return (
+			<div className="animate-skeleton-delayed opacity-0">
+				<div className="mb-6 border-b border-border pb-5">
+					<div className="h-3 w-16 animate-pulse rounded bg-secondary" />
+					<div className="mt-2 h-7 w-48 animate-pulse rounded bg-secondary" />
+					<div className="mt-2 h-3 w-24 animate-pulse rounded bg-secondary" />
+				</div>
+				<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
+					{Array.from({ length: 10 }).map((_, i) => (
+						<div key={i} className="space-y-2.5">
+							<div className="aspect-[3/4] animate-pulse rounded-sm bg-secondary" />
+							<div className="h-3 w-3/4 animate-pulse rounded bg-secondary" />
+							<div className="h-3 w-1/3 animate-pulse rounded bg-secondary" />
+						</div>
+					))}
+				</div>
+			</div>
+		);
+	}
+
 	return (
 		<div className="animate-skeleton-delayed opacity-0">
 			<div className="mb-8">

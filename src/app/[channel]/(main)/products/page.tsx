@@ -4,12 +4,14 @@ import { ProductListPaginatedDocument } from "@/gql/graphql";
 import { executePublicGraphQL } from "@/lib/graphql";
 import { getPaginatedListVariables } from "@/lib/utils";
 import { channelHref } from "@/lib/channel-path";
-import { CategoryHero, transformToProductCard } from "@/ui/components/plp";
+import { isFashionTheme } from "@/lib/theme";
+import { CategoryHeroRouter, transformToProductCard } from "@/ui/components/plp";
 import { buildSortVariables, buildFilterVariables } from "@/ui/components/plp/filter-utils";
 import {
 	fetchCategoriesForChannel,
 	resolveCategorySlugsToIds,
 } from "@/ui/components/plp/filter-utils.server";
+import { FashionPlpPage } from "@/ui/components/themes/fashion/plp/fashion-plp-page";
 import { ProductsPageClient } from "./products-client";
 
 export const metadata = {
@@ -45,10 +47,15 @@ export default async function Page(props: PageProps) {
 	return (
 		<>
 			{/* Static shell - renders immediately */}
-			<CategoryHero
+			<CategoryHeroRouter
 				title="All Products"
-				description="Discover our full collection of premium products."
+				description={
+					isFashionTheme()
+						? "Browse our full collection of curated pre-loved fashion."
+						: "Discover our full collection of premium products."
+				}
 				breadcrumbs={breadcrumbs}
+				itemCount={undefined}
 			/>
 			{/* Dynamic content - streams in via Suspense */}
 			<Suspense fallback={<ProductsGridSkeleton />}>
@@ -111,7 +118,17 @@ async function ProductsContent({
 		})
 		.filter(Boolean) as { slug: string; id: string; name: string }[];
 
-	return (
+	return isFashionTheme() ? (
+		<FashionPlpPage
+			channel={params.channel}
+			products={productCards}
+			pageInfo={products.pageInfo}
+			totalCount={products.totalCount ?? productCards.length}
+			resolvedCategories={resolvedCategories}
+			catalogCategoryOptions={catalogCategoryOptions}
+			enableCategoryFilter
+		/>
+	) : (
 		<ProductsPageClient
 			products={productCards}
 			pageInfo={products.pageInfo}

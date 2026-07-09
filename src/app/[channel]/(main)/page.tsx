@@ -1,4 +1,6 @@
 import { getStorefrontContent } from "@/lib/content/server";
+import { isFashionTheme } from "@/lib/theme";
+import { FashionHome } from "@/ui/components/themes/fashion/home/fashion-home";
 import { HomeEnergyFocusSection } from "@/ui/components/home/home-energy-focus-section";
 import { HomeSignatureProductBanner } from "@/ui/components/home/home-signature-product-banner";
 import { HomeFaq } from "@/ui/components/home/home-faq";
@@ -14,6 +16,11 @@ export const metadata = {
 
 export default async function Page(props: { params: Promise<{ channel: string }> }) {
 	const { channel } = await props.params;
+
+	if (isFashionTheme()) {
+		return <FashionHome channel={channel} />;
+	}
+
 	const content = await getStorefrontContent(channel);
 	const { hero } = content.surfaces.homepage;
 	const hasMediaHero = Boolean(hero.backgroundVideo || hero.backgroundImage);

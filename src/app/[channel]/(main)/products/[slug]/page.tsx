@@ -12,6 +12,8 @@ import { channelHref } from "@/lib/channel-path";
 import { getStorefrontContent, buildPolicyLabelValues } from "@/lib/content/server";
 import { resolveChannelCurrencyFromProduct } from "@/lib/channels/resolve-channel-currency";
 import { CACHE_PROFILES, applyCacheProfile } from "@/lib/cache-manifest";
+import { isFashionTheme } from "@/lib/theme";
+import { FashionProductShell } from "@/ui/components/themes/fashion/pdp/fashion-product-shell";
 import { Breadcrumbs } from "@/ui/components/breadcrumbs";
 import {
 	ProductAttributes,
@@ -101,6 +103,14 @@ export default function ProductPage(props: {
 	params: Promise<{ slug: string; channel: string }>;
 	searchParams: Promise<{ variant?: string }>;
 }) {
+	if (isFashionTheme()) {
+		return (
+			<Suspense fallback={<ProductRouteSkeleton surface="page" />}>
+				<FashionProductShell params={props.params} searchParams={props.searchParams} />
+			</Suspense>
+		);
+	}
+
 	return (
 		<Suspense fallback={<ProductRouteSkeleton surface="page" />}>
 			<ProductShell params={props.params} searchParams={props.searchParams} />

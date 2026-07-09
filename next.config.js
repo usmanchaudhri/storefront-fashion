@@ -65,6 +65,11 @@ const config = {
 				hostname: "media.kayapure.com",
 				pathname: "/**",
 			},
+			{
+				protocol: "https",
+				hostname: "images.unsplash.com",
+				pathname: "/**",
+			},
 			...(saleorImageRemotePattern ? [saleorImageRemotePattern] : []),
 			// Local Saleor (docker-compose often maps API to host :8001; dev may use :8000)
 			{ protocol: "http", hostname: "localhost", port: "8000", pathname: "/**" },

@@ -1,28 +1,32 @@
-import { redirect } from "next/navigation";
+"use client";
+
+import { type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { SearchIcon } from "lucide-react";
 import { channelHref } from "@/lib/channel-path";
 
-export const SearchBar = ({ channel }: { channel: string }) => {
-	async function onSubmit(formData: FormData) {
-		"use server";
-		const search = formData.get("search") as string;
-		if (search && search.trim().length > 0) {
-			redirect(`${channelHref(channel, "/search")}?query=${encodeURIComponent(search)}`);
+export function SearchBar({ channel }: { channel: string }) {
+	const router = useRouter();
+
+	function onSubmit(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		const formData = new FormData(event.currentTarget);
+		const search = formData.get("search");
+		if (typeof search === "string" && search.trim().length > 0) {
+			router.push(`${channelHref(channel, "/search")}?query=${encodeURIComponent(search.trim())}`);
 		}
 	}
 
 	return (
-		<form action={onSubmit} className="group relative w-full max-w-md">
+		<form onSubmit={onSubmit} className="group relative w-full max-w-md">
 			<label className="relative block">
 				<span className="sr-only">Search for products</span>
-				{/* Search icon */}
 				<span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
 					<SearchIcon
 						className="h-4 w-4 text-muted-foreground transition-colors group-focus-within:text-foreground"
 						aria-hidden
 					/>
 				</span>
-				{/* Input */}
 				<input
 					type="text"
 					name="search"
@@ -34,4 +38,4 @@ export const SearchBar = ({ channel }: { channel: string }) => {
 			</label>
 		</form>
 	);
-};
+}

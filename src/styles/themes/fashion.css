@@ -1,0 +1,325 @@
+/**
+ * Fashion theme tokens — vintage / pre-loved editorial palette.
+ * Activated when <html data-theme="fashion"> is set (see src/lib/theme.ts).
+ */
+
+[data-theme="fashion"] {
+	/* --- Backgrounds (warm parchment & cream) --- */
+	--background: #f4efe6;
+	--card: #faf7f2;
+	--popover: #faf7f2;
+	--secondary: #ebe4d8;
+	--muted: #e8e0d2;
+	--accent: #ebe4d8;
+
+	/* --- Foregrounds (ink brown) --- */
+	--foreground: #3d3429;
+	--card-foreground: #3d3429;
+	--popover-foreground: #3d3429;
+	--secondary-foreground: #3d3429;
+	--muted-foreground: #6b5f52;
+	--accent-foreground: #3d3429;
+
+	/* --- Brand (aged rust / copper) --- */
+	--primary: #9a4b2f;
+	--primary-foreground: #faf7f2;
+	--brand-orange: #b5651d;
+	--brand-orange-dark: #8b4513;
+	--brand-orange-deep: #6d3610;
+
+	/* --- Semantic --- */
+	--destructive: #8b2e2e;
+	--destructive-foreground: #faf7f2;
+	--success: #4a7c59;
+	--success-foreground: #faf7f2;
+
+	/* --- Borders & focus --- */
+	--border: #d4c9b8;
+	--input: #c4b8a5;
+	--ring: #9a4b2f;
+
+	/* --- Layout --- */
+	--radius: 0.125rem;
+	--container-content: 90rem;
+	--container-wide: 90rem;
+	--container-super-wide: 100%;
+	--container-prose: 48rem;
+	--container-full: 100%;
+	--announcement-bar-height: 2rem;
+	--header-main-height: 3rem;
+	--header-nav-height: 0rem;
+	--header-height: calc(var(--announcement-bar-height) + var(--header-main-height));
+	--chrome-offset: var(--header-height);
+	--pdp-immersive-reserved: 9.5rem;
+
+	/* --- Typography — compact editorial scale (open, uncluttered) --- */
+	--font-sans-theme: var(--font-libre-baskerville), "Libre Baskerville", Georgia, serif;
+	--font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+	--font-nav: var(--font-josefin), "Josefin Sans", system-ui, sans-serif;
+	--text-display: clamp(1.5rem, 1.2rem + 1.8vw, 2.25rem);
+	--text-h1: clamp(1.375rem, 1.15rem + 1.2vw, 1.875rem);
+	--text-h2: clamp(1.125rem, 1.05rem + 0.6vw, 1.375rem);
+	--text-h3: clamp(1rem, 0.975rem + 0.2vw, 1.0625rem);
+	--text-lead: 0.875rem;
+	--text-eyebrow: 0.625rem;
+	--text-body: 0.8125rem;
+
+	/* --- Section rhythm — slightly tighter vertical blocks --- */
+	--section-space-sm: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+	--section-space-md: clamp(2.75rem, 1.8rem + 3vw, 4.5rem);
+	--section-space-lg: clamp(3.5rem, 2.2rem + 4vw, 6rem);
+
+	--radius-button: 0.125rem;
+	--radius-card: 0.125rem;
+
+	/* --- Vintage surfaces --- */
+	--fashion-paper-grain: radial-gradient(rgba(61, 52, 41, 0.035) 0.65px, transparent 0.65px);
+	--fashion-vintage-image-filter: sepia(0.14) saturate(0.88) contrast(0.96) brightness(0.97);
+}
+
+[data-theme="fashion"] body {
+	font-family: var(--font-sans-theme);
+	font-size: var(--text-body);
+	line-height: 1.55;
+	font-weight: 400;
+	color: var(--foreground);
+	background-color: var(--background);
+	background-image: var(--fashion-paper-grain);
+	background-size: 20px 20px;
+	-webkit-font-smoothing: antialiased;
+	font-feature-settings:
+		"kern" 1,
+		"liga" 1;
+}
+
+/* Tailwind text scale — one step down for a lighter, more open feel */
+[data-theme="fashion"] .text-xs {
+	font-size: 0.6875rem;
+	line-height: 1.4;
+}
+
+[data-theme="fashion"] .text-sm {
+	font-size: 0.75rem;
+	line-height: 1.45;
+}
+
+[data-theme="fashion"] .text-base {
+	font-size: 0.8125rem;
+	line-height: 1.5;
+}
+
+[data-theme="fashion"] .text-lg {
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+
+[data-theme="fashion"] .text-xl {
+	font-size: 1.0625rem;
+	line-height: 1.35;
+}
+
+[data-theme="fashion"] .text-2xl {
+	font-size: 1.25rem;
+	line-height: 1.25;
+}
+
+[data-theme="fashion"] .text-3xl {
+	font-size: 1.5rem;
+	line-height: 1.2;
+}
+
+[data-theme="fashion"] .text-4xl {
+	font-size: 1.75rem;
+	line-height: 1.15;
+}
+
+[data-theme="fashion"] .text-5xl {
+	font-size: 2rem;
+	line-height: 1.1;
+}
+
+[data-theme="fashion"] .fashion-header {
+	background-color: rgba(250, 247, 242, 0.94);
+	backdrop-filter: blur(10px);
+	border-color: var(--border);
+}
+
+[data-theme="fashion"] .fashion-nav-link {
+	color: var(--foreground);
+	font-family: var(--font-nav);
+	font-size: 0.625rem;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+[data-theme="fashion"] .fashion-nav-link:hover,
+[data-theme="fashion"] .fashion-nav-link[data-active="true"] {
+	color: var(--brand-orange-dark);
+}
+
+[data-theme="fashion"] .fashion-footer {
+	background-color: var(--background);
+	background-image: var(--fashion-paper-grain);
+	background-size: 20px 20px;
+	color: var(--foreground);
+	border-top: 1px solid var(--border);
+}
+
+[data-theme="fashion"] .fashion-footer a:hover {
+	color: var(--brand-orange-dark);
+}
+
+[data-theme="fashion"] .fashion-category-card {
+	border-radius: var(--radius-card);
+	overflow: hidden;
+}
+
+[data-theme="fashion"] .fashion-announcement-bar {
+	background-color: #3d3429;
+	color: #f4efe6;
+}
+
+/* Header search — vintage inset field */
+[data-theme="fashion"] .fashion-header form input[type="text"] {
+	background-color: var(--secondary);
+	border-color: var(--border);
+	border-radius: var(--radius-button);
+	font-family: var(--font-sans-theme);
+	font-size: 0.8125rem;
+	color: var(--foreground);
+}
+
+[data-theme="fashion"] .fashion-header form input[type="text"]::placeholder {
+	color: var(--muted-foreground);
+}
+
+[data-theme="fashion"] .fashion-header form input[type="text"]:focus {
+	background-color: var(--card);
+	border-color: var(--brand-orange-dark);
+}
+
+/* Catalog & product imagery — subtle aged patina sitewide */
+[data-theme="fashion"] main article.group .aspect-\[3\/4\] img,
+[data-theme="fashion"] .fashion-category-card img,
+[data-theme="fashion"] .fashion-hero img {
+	filter: var(--fashion-vintage-image-filter);
+}
+
+/* Cards & panels — paper-like edges */
+[data-theme="fashion"] .rounded-card,
+[data-theme="fashion"] .rounded-xl {
+	border-color: var(--border);
+}
+
+/* Primary actions — flat vintage buttons */
+[data-theme="fashion"] .bg-primary {
+	letter-spacing: 0.04em;
+}
+
+/* Section eyebrows — lighter tracking */
+[data-theme="fashion"] .font-nav.text-xs.uppercase {
+	letter-spacing: 0.14em;
+}
+
+/* Display headings — slightly looser line height */
+[data-theme="fashion"] .font-display {
+	line-height: 1.2;
+}
+
+/* PLP / grid product titles */
+[data-theme="fashion"] main article.group h3 {
+	font-family: var(--font-display);
+	font-weight: 500;
+	letter-spacing: 0.01em;
+}
+
+/* Sitewide headings — editorial serif */
+[data-theme="fashion"] h1,
+[data-theme="fashion"] h2 {
+	font-family: var(--font-display);
+}
+
+/* Dropdown menus — paper surface */
+[data-theme="fashion"] [data-radix-popper-content-wrapper] [role="menu"] {
+	font-family: var(--font-sans-theme);
+	border-color: var(--border);
+}
+
+/* Links — warm hover */
+[data-theme="fashion"] a:not([class*="bg-"]):hover {
+	transition: color 0.2s ease;
+}
+
+/* Selection highlight */
+[data-theme="fashion"] ::selection {
+	background-color: rgba(154, 75, 47, 0.2);
+	color: var(--foreground);
+}
+
+[data-theme="fashion"] .fashion-pagination a.rounded {
+	background-color: var(--primary);
+	color: var(--primary-foreground);
+}
+
+[data-theme="fashion"] .fashion-pagination a.rounded:hover {
+	opacity: 0.9;
+}
+
+/* PDP gallery — vintage patina */
+[data-theme="fashion"] .fashion-pdp .aspect-\[3\/4\] img {
+	filter: var(--fashion-vintage-image-filter);
+}
+
+/* PDP variant pills — squared vintage buttons */
+[data-theme="fashion"] .fashion-pdp-variants button[aria-pressed] {
+	border-radius: var(--radius-button);
+}
+
+[data-theme="fashion"] .fashion-pdp-variants .rounded-lg {
+	border-radius: var(--radius-button);
+}
+
+[data-theme="fashion"] .fashion-pdp-variants .rounded-full {
+	border-radius: 9999px;
+}
+
+[data-theme="fashion"] .fashion-pdp-variants label,
+[data-theme="fashion"] .fashion-pdp-variants [class*="text-sm font-medium"] {
+	font-family: var(--font-nav);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+/* Cart drawer — vintage paper bag */
+[data-theme="fashion"] .fashion-cart-drawer {
+	font-family: var(--font-sans-theme);
+	border-left-color: var(--border);
+	background-color: var(--card);
+}
+
+[data-theme="fashion"] .fashion-cart-drawer h2,
+[data-theme="fashion"] .fashion-cart-drawer [class*="SheetTitle"] {
+	font-family: var(--font-nav);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+[data-theme="fashion"] .fashion-cart-drawer img {
+	filter: var(--fashion-vintage-image-filter);
+}
+
+/* Add-to-cart popover */
+[data-theme="fashion"] .fashion-cart-added-popover img {
+	filter: var(--fashion-vintage-image-filter);
+}
+
+/* Search page */
+[data-theme="fashion"] .fashion-search-page [data-radix-collection-item] {
+	font-family: var(--font-sans-theme);
+	font-size: 0.8125rem;
+}

@@ -7,6 +7,8 @@ module.exports = {
 			colors: {
 				background: "var(--background)",
 				foreground: "var(--foreground)",
+				"brand-orange": "var(--brand-orange, #fda328)",
+				"brand-orange-dark": "var(--brand-orange-dark, #e77f20)",
 				card: {
 					DEFAULT: "var(--card)",
 					foreground: "var(--card-foreground)",
@@ -70,7 +72,9 @@ module.exports = {
 				eyebrow: ["var(--text-eyebrow)", { lineHeight: "1.4", letterSpacing: "0.1em", fontWeight: "600" }],
 			},
 			fontFamily: {
-				sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+				sans: ["var(--font-libre-baskerville)", "var(--font-geist-sans)", "Georgia", "serif"],
+				display: ["var(--font-playfair)", "var(--font-libre-baskerville)", "Georgia", "serif"],
+				nav: ["var(--font-josefin)", "var(--font-libre-baskerville)", "system-ui", "sans-serif"],
 				mono: ["var(--font-geist-mono)", "monospace"],
 			},
 			borderColor: {

@@ -3,7 +3,11 @@ import { Footer } from "@/ui/components/footer";
 import { Header } from "@/ui/components/header";
 import { CartProvider, CartDrawerWrapper } from "@/ui/components/cart";
 import { ChatAssistantShell } from "@/app/[channel]/(main)/chat/chat-assistant-shell";
-import { brandConfig } from "@/config/brand";
+import { resolveBrandConfig } from "@/lib/theme-brand";
+import { isFashionTheme } from "@/lib/theme";
+import { FashionMicroInteractions } from "@/ui/components/themes/fashion/fashion-micro-interactions";
+
+const brandConfig = resolveBrandConfig();
 
 export const metadata = {
 	title: brandConfig.siteName,
@@ -28,11 +32,13 @@ async function MainLayout({
 	children: ReactNode;
 }) {
 	const { channel } = await params;
+	const fashion = isFashionTheme();
+	const mainMinHeight = fashion ? "min-h-[calc(100dvh-var(--chrome-offset))]" : "min-h-[calc(100dvh-64px)]";
 
 	return (
 		<>
 			<Header channel={channel} />
-			<div className="flex min-h-[calc(100dvh-64px)] flex-col">
+			<div className={`flex ${mainMinHeight} flex-col`}>
 				<main className="flex-1">
 					<Suspense fallback={null}>{children}</Suspense>
 				</main>
@@ -43,16 +49,26 @@ async function MainLayout({
 			<Suspense fallback={null}>
 				<CartDrawerWrapper channel={channel} />
 			</Suspense>
+			{fashion ? <FashionMicroInteractions channel={channel} /> : null}
 			<ChatAssistantShell channel={channel} />
 		</>
 	);
 }
 
 function MainLayoutSkeleton() {
+	const fashion = isFashionTheme();
 	return (
 		<>
-			<header className="sticky top-0 z-40 h-16 border-b border-border bg-white" aria-hidden="true" />
-			<div className="flex min-h-[calc(100dvh-64px)] flex-col">
+			<header
+				className="sticky top-0 z-40 border-b border-border bg-white"
+				style={fashion ? { minHeight: "var(--header-height)" } : { height: "4rem" }}
+				aria-hidden="true"
+			/>
+			<div
+				className={`flex flex-col ${
+					fashion ? "min-h-[calc(100dvh-var(--chrome-offset))]" : "min-h-[calc(100dvh-64px)]"
+				}`}
+			>
 				<main className="flex-1" />
 				<footer className="h-16 bg-foreground" aria-hidden="true" />
 			</div>

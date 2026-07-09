@@ -5,8 +5,10 @@ import { ProductListByCategoryDocument } from "@/gql/graphql";
 import { executePublicGraphQL } from "@/lib/graphql";
 import { getPaginatedListVariables } from "@/lib/utils";
 import { parseEditorJSToText } from "@/lib/editorjs";
-import { CategoryHero, transformToProductCard } from "@/ui/components/plp";
+import { isFashionTheme } from "@/lib/theme";
+import { CategoryHeroRouter, transformToProductCard } from "@/ui/components/plp";
 import { buildSortVariables, buildFilterVariables } from "@/ui/components/plp/filter-utils";
+import { FashionPlpPage } from "@/ui/components/themes/fashion/plp/fashion-plp-page";
 import { CategoryPageClient } from "./client";
 import { channelHref } from "@/lib/channel-path";
 
@@ -83,7 +85,7 @@ async function CategoryContent({
 
 	return (
 		<>
-			<CategoryHero
+			<CategoryHeroRouter
 				title={category.name}
 				description={plainDescription}
 				backgroundImage={category.backgroundImage?.url}
@@ -126,13 +128,18 @@ async function CategoryProducts({
 	}
 
 	const productCards = products.edges.map((e) => transformToProductCard(e.node, params.channel));
+	const totalCount = products.totalCount ?? productCards.length;
 
-	return (
-		<CategoryPageClient
+	return isFashionTheme() ? (
+		<FashionPlpPage
+			channel={params.channel}
 			products={productCards}
 			pageInfo={products.pageInfo}
-			totalCount={products.totalCount ?? productCards.length}
+			totalCount={totalCount}
+			isEmptyCatalog={productCards.length === 0}
 		/>
+	) : (
+		<CategoryPageClient products={productCards} pageInfo={products.pageInfo} totalCount={totalCount} />
 	);
 }
 

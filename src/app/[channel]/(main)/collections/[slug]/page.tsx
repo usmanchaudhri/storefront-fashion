@@ -6,8 +6,10 @@ import { executePublicGraphQL } from "@/lib/graphql";
 import { CACHE_PROFILES, applyCacheProfile } from "@/lib/cache-manifest";
 import { getPaginatedListVariables } from "@/lib/utils";
 import { parseEditorJSToText } from "@/lib/editorjs";
-import { CategoryHero, transformToProductCard } from "@/ui/components/plp";
+import { isFashionTheme } from "@/lib/theme";
+import { CategoryHeroRouter, transformToProductCard } from "@/ui/components/plp";
 import { buildSortVariables, buildFilterVariables } from "@/ui/components/plp/filter-utils";
+import { FashionPlpPage } from "@/ui/components/themes/fashion/plp/fashion-plp-page";
 import { CollectionPageClient } from "./client";
 import { channelHref } from "@/lib/channel-path";
 
@@ -87,7 +89,7 @@ async function CollectionContent({
 
 	return (
 		<>
-			<CategoryHero
+			<CategoryHeroRouter
 				title={collection.name}
 				description={plainDescription}
 				backgroundImage={collection.backgroundImage?.url}
@@ -133,13 +135,17 @@ async function CollectionProducts({
 	}
 
 	const productCards = products.edges.map((e) => transformToProductCard(e.node, params.channel));
+	const totalCount = products.totalCount ?? productCards.length;
 
-	return (
-		<CollectionPageClient
+	return isFashionTheme() ? (
+		<FashionPlpPage
+			channel={params.channel}
 			products={productCards}
 			pageInfo={products.pageInfo}
-			totalCount={products.totalCount ?? productCards.length}
+			totalCount={totalCount}
 		/>
+	) : (
+		<CollectionPageClient products={productCards} pageInfo={products.pageInfo} totalCount={totalCount} />
 	);
 }
 
