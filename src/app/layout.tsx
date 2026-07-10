@@ -1,11 +1,8 @@
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import { Josefin_Sans, Libre_Baskerville, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { type ReactNode } from "react";
 import { rootMetadata } from "@/lib/seo";
 import { localeConfig } from "@/config/locale";
-import { getStorefrontTheme } from "@/lib/theme";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const libreBaskerville = Libre_Baskerville({
@@ -37,15 +34,11 @@ export const metadata = rootMetadata;
 
 export default function RootLayout(props: { children: ReactNode }) {
 	const { children } = props;
-	const theme = getStorefrontTheme();
-	const isFashion = theme === "fashion";
 
-	const htmlClass = isFashion
-		? `${libreBaskerville.variable} ${playfairDisplay.variable} ${josefinSans.variable} min-h-dvh`
-		: `${GeistSans.variable} ${GeistMono.variable} min-h-dvh`;
+	const htmlClass = `${libreBaskerville.variable} ${playfairDisplay.variable} ${josefinSans.variable} min-h-dvh`;
 
 	return (
-		<html lang={localeConfig.htmlLang} data-theme={theme} className={htmlClass}>
+		<html lang={localeConfig.htmlLang} data-theme="fashion" className={htmlClass}>
 			<body className="min-h-dvh font-sans">
 				{children}
 				<SpeedInsights />

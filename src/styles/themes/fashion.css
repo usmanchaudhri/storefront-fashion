@@ -1,6 +1,6 @@
 /**
  * Fashion theme tokens — vintage / pre-loved editorial palette.
- * Activated when <html data-theme="fashion"> is set (see src/lib/theme.ts).
+ * Applied via <html data-theme="fashion"> in the root layout.
  */
 
 [data-theme="fashion"] {

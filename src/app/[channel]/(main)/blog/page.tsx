@@ -8,13 +8,6 @@ import { channelHref } from "@/lib/channel-path";
 import { executePublicGraphQL } from "@/lib/graphql";
 import { buildPageMetadata } from "@/lib/seo";
 import { BlogPostList } from "@/ui/components/blog/blog-post-list";
-import {
-	homeSectionHeadlineClass,
-	homeSectionIntroClass,
-	homeSectionShellClass,
-	homeSignatureBannerShellClass,
-	homeSignatureBannerSurfaceClass,
-} from "@/ui/components/home/home-section-styles";
 
 type PageProps = {
 	params: Promise<{ channel: string }>;
@@ -44,10 +37,14 @@ async function BlogPageContent({ params: paramsPromise }: { params: PageProps["p
 
 	return (
 		<div className="pb-16">
-			<section className={homeSectionShellClass}>
+			<section className="border-b border-border bg-card px-4 py-12 sm:px-6 lg:px-8">
 				<div className="mx-auto max-w-3xl text-center">
-					<h1 className={homeSectionHeadlineClass}>{blogConfig.title}</h1>
-					<p className={`${homeSectionIntroClass} mt-4`}>{blogConfig.subtitle}</p>
+					<h1 className="font-display text-3xl font-medium italic text-foreground sm:text-4xl">
+						{blogConfig.title}
+					</h1>
+					<p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+						{blogConfig.subtitle}
+					</p>
 				</div>
 			</section>
 
@@ -55,21 +52,21 @@ async function BlogPageContent({ params: paramsPromise }: { params: PageProps["p
 				<BlogPostList posts={posts} channel={params.channel} />
 			</section>
 
-			<section className={`${homeSignatureBannerSurfaceClass} mt-16`}>
-				<div className={`${homeSignatureBannerShellClass} text-center`}>
-					<p className="text-sm font-medium uppercase tracking-[0.2em] text-white/80">
+			<section className="mt-16 bg-primary px-4 py-12 sm:px-6 lg:px-8">
+				<div className="mx-auto max-w-3xl text-center">
+					<p className="text-primary-foreground/80 font-nav text-xs font-medium uppercase tracking-[0.2em]">
 						{blogConfig.cta.eyebrow}
 					</p>
-					<h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+					<h2 className="mt-3 text-balance font-display text-3xl font-medium italic text-primary-foreground sm:text-4xl">
 						{blogConfig.cta.headline}
 					</h2>
-					<p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-relaxed text-white/90 sm:text-lg">
+					<p className="text-primary-foreground/90 mx-auto mt-4 max-w-2xl text-pretty text-base leading-relaxed sm:text-lg">
 						{blogConfig.cta.body}
 					</p>
 					<Link
 						href={channelHref(params.channel, blogConfig.cta.primaryHref)}
 						prefetch={false}
-						className="mt-8 inline-flex h-11 items-center justify-center rounded-md bg-white px-8 text-sm font-medium text-teal-900 transition-colors hover:bg-white/90"
+						className="hover:bg-primary-foreground/90 mt-8 inline-flex h-11 items-center justify-center rounded-sm bg-primary-foreground px-8 text-sm font-medium text-primary transition-colors"
 					>
 						{blogConfig.cta.primaryLabel}
 					</Link>

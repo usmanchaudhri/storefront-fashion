@@ -6,7 +6,7 @@ import { executePublicGraphQL } from "@/lib/graphql";
 import { CACHE_PROFILES, applyCacheProfile } from "@/lib/cache-manifest";
 import { fashionBrandConfig } from "@/config/themes/fashion/brand";
 import { fashionFooterCompanyLinks, fashionFooterSupportLinks } from "@/config/themes/fashion/footer";
-import { resolveCopyrightText } from "@/lib/theme-brand";
+import { getCopyrightText } from "@/config/brand";
 import { FashionLogo } from "./fashion-logo";
 
 const footerLinkClass =
@@ -148,7 +148,7 @@ export async function FashionFooter({ channel }: { channel: string }) {
 				) : null}
 
 				<div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-					<p className="text-xs text-muted-foreground">{resolveCopyrightText(copyrightYear)}</p>
+					<p className="text-xs text-muted-foreground">{getCopyrightText(copyrightYear)}</p>
 					<p className="font-nav text-xs tracking-wide text-muted-foreground">
 						Pre-loved · Curated · Sustainable
 					</p>

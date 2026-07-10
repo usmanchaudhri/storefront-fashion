@@ -4,15 +4,14 @@ import { ProductListPaginatedDocument } from "@/gql/graphql";
 import { executePublicGraphQL } from "@/lib/graphql";
 import { getPaginatedListVariables } from "@/lib/utils";
 import { channelHref } from "@/lib/channel-path";
-import { isFashionTheme } from "@/lib/theme";
-import { CategoryHeroRouter, transformToProductCard } from "@/ui/components/plp";
+import { transformToProductCard } from "@/ui/components/plp";
 import { buildSortVariables, buildFilterVariables } from "@/ui/components/plp/filter-utils";
 import {
 	fetchCategoriesForChannel,
 	resolveCategorySlugsToIds,
 } from "@/ui/components/plp/filter-utils.server";
+import { FashionCategoryHero } from "@/ui/components/themes/fashion/plp/fashion-category-hero";
 import { FashionPlpPage } from "@/ui/components/themes/fashion/plp/fashion-plp-page";
-import { ProductsPageClient } from "./products-client";
 
 export const metadata = {
 	title: "Products · Saleor Storefront example",
@@ -46,18 +45,12 @@ export default async function Page(props: PageProps) {
 
 	return (
 		<>
-			{/* Static shell - renders immediately */}
-			<CategoryHeroRouter
+			<FashionCategoryHero
 				title="All Products"
-				description={
-					isFashionTheme()
-						? "Browse our full collection of curated pre-loved fashion."
-						: "Discover our full collection of premium products."
-				}
+				description="Browse our full collection of curated pre-loved fashion."
 				breadcrumbs={breadcrumbs}
 				itemCount={undefined}
 			/>
-			{/* Dynamic content - streams in via Suspense */}
 			<Suspense fallback={<ProductsGridSkeleton />}>
 				<ProductsContent params={props.params} searchParams={props.searchParams} />
 			</Suspense>
@@ -80,7 +73,6 @@ async function ProductsContent({
 	const paginationVariables = getPaginatedListVariables({ params: searchParams });
 	const sortBy = buildSortVariables(searchParams.sort);
 
-	// Parse category slugs from URL and resolve to IDs for server-side filtering
 	const categorySlugs = searchParams.categories?.split(",").filter(Boolean) || [];
 	const [categoryMap, catalogCategoryOptions] = await Promise.all([
 		resolveCategorySlugsToIds(categorySlugs),
@@ -110,7 +102,6 @@ async function ProductsContent({
 	const products = result.data.products;
 	const productCards = products.edges.map((e) => transformToProductCard(e.node, params.channel));
 
-	// Build resolved categories array for the client (for active filter display)
 	const resolvedCategories = categorySlugs
 		.map((slug) => {
 			const cat = categoryMap.get(slug);
@@ -118,7 +109,7 @@ async function ProductsContent({
 		})
 		.filter(Boolean) as { slug: string; id: string; name: string }[];
 
-	return isFashionTheme() ? (
+	return (
 		<FashionPlpPage
 			channel={params.channel}
 			products={productCards}
@@ -128,29 +119,15 @@ async function ProductsContent({
 			catalogCategoryOptions={catalogCategoryOptions}
 			enableCategoryFilter
 		/>
-	) : (
-		<ProductsPageClient
-			products={productCards}
-			pageInfo={products.pageInfo}
-			totalCount={products.totalCount ?? productCards.length}
-			resolvedCategories={resolvedCategories}
-			catalogCategoryOptions={catalogCategoryOptions}
-		/>
 	);
 }
 
-/**
- * Products grid skeleton with delayed visibility.
- * Matches ProductGrid/ProductCard dimensions to prevent layout shift.
- */
 function ProductsGridSkeleton() {
 	return (
 		<div className="mx-auto max-w-7xl animate-skeleton-delayed px-4 py-8 opacity-0 sm:px-6 lg:px-8">
-			{/* Matches ProductGrid: grid-cols-2 lg:grid-cols-3 */}
 			<div className="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
 				{Array.from({ length: 6 }).map((_, i) => (
 					<div key={i} className="animate-pulse">
-						{/* Matches ProductCard: aspect-[3/4] rounded-xl */}
 						<div className="mb-4 aspect-[3/4] rounded-xl bg-muted" />
 						<div className="space-y-1.5">
 							<div className="h-4 w-3/4 rounded bg-muted" />

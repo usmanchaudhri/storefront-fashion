@@ -1,4 +1,4 @@
-import { resolveCopyrightText } from "@/lib/theme-brand";
+import { getCopyrightText } from "@/config/brand";
 
 /**
  * Static year baked at build time (NEXT_PUBLIC_COPYRIGHT_YEAR).
@@ -7,5 +7,5 @@ import { resolveCopyrightText } from "@/lib/theme-brand";
 const copyrightYear = Number(process.env.NEXT_PUBLIC_COPYRIGHT_YEAR ?? "2026");
 
 export function CopyrightText() {
-	return <>{resolveCopyrightText(copyrightYear)}</>;
+	return <>{getCopyrightText(copyrightYear)}</>;
 }

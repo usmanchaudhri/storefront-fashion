@@ -6,7 +6,6 @@ const heroBackgroundVideo = process.env.NEXT_PUBLIC_HOME_HERO_VIDEO_URL?.trim() 
 
 /**
  * Code fallback for storefront marketing copy.
- * Homepage hero pulls from brandConfig; override via env `NEXT_PUBLIC_HOME_HERO_IMAGE_URL`.
  */
 export const defaultStorefrontContent = {
 	version: STOREFRONT_CONTENT_VERSION,
@@ -21,16 +20,16 @@ export const defaultStorefrontContent = {
 	surfaces: {
 		homepage: {
 			hero: {
-				eyebrow: brandConfig.homeHero.eyebrow,
-				heading: brandConfig.homeHero.title,
-				subheading: brandConfig.homeHero.subtitle,
-				primaryCtaLabel: brandConfig.homeHero.ctaLabel,
+				eyebrow: "New arrivals",
+				heading: brandConfig.tagline,
+				subheading: brandConfig.description,
+				primaryCtaLabel: "Shop all",
 				backgroundImage: heroBackgroundImage,
 				backgroundVideo: heroBackgroundVideo,
 			},
 			featuredCollection: {
-				heading: "Fuel your day, your way",
-				intro: "Shop gummies, shots, and drops crafted with Himalayan shilajit",
+				heading: "Curated picks",
+				intro: "Discover pre-loved pieces from our latest collection",
 				collectionSlug: "featured-products",
 				limit: 8,
 			},

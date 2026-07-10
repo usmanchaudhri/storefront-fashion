@@ -1,6 +1,6 @@
 {
-	"name": "KayaPure",
-	"short_name": "KayaPure",
+	"name": "Klothing Fashion",
+	"short_name": "Klothing",
 	"icons": [
 		{
 			"src": "/android-chrome-192x192.png",
@@ -13,7 +13,7 @@
 			"type": "image/png"
 		}
 	],
-	"theme_color": "#000000",
-	"background_color": "#000000",
+	"theme_color": "#9a4b2f",
+	"background_color": "#f4efe6",
 	"display": "standalone"
 }

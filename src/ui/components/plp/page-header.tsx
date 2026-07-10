@@ -14,7 +14,7 @@ interface PageHeaderProps {
 
 /**
  * Simple page header with breadcrumbs for pages without hero images.
- * Use CategoryHero for pages with background images.
+ * Use FashionCategoryHero for category and collection listing pages.
  */
 export function PageHeader({ title, description, breadcrumbs }: PageHeaderProps) {
 	return (

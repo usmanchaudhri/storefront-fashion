@@ -5,11 +5,10 @@ import { ProductListByCategoryDocument } from "@/gql/graphql";
 import { executePublicGraphQL } from "@/lib/graphql";
 import { getPaginatedListVariables } from "@/lib/utils";
 import { parseEditorJSToText } from "@/lib/editorjs";
-import { isFashionTheme } from "@/lib/theme";
-import { CategoryHeroRouter, transformToProductCard } from "@/ui/components/plp";
+import { transformToProductCard } from "@/ui/components/plp";
 import { buildSortVariables, buildFilterVariables } from "@/ui/components/plp/filter-utils";
+import { FashionCategoryHero } from "@/ui/components/themes/fashion/plp/fashion-category-hero";
 import { FashionPlpPage } from "@/ui/components/themes/fashion/plp/fashion-plp-page";
-import { CategoryPageClient } from "./client";
 import { channelHref } from "@/lib/channel-path";
 
 async function getCategoryData(slug: string, channel: string) {
@@ -49,11 +48,6 @@ export const generateMetadata = async (props: PageProps, parent: ResolvingMetada
 	};
 };
 
-/**
- * Sync page shell with dedicated Suspense boundary.
- * Cached hero + dynamic product grid stream inside this boundary,
- * not through the layout's main Suspense.
- */
 export default function Page(props: PageProps) {
 	return (
 		<Suspense fallback={<PageSkeleton />}>
@@ -85,12 +79,7 @@ async function CategoryContent({
 
 	return (
 		<>
-			<CategoryHeroRouter
-				title={category.name}
-				description={plainDescription}
-				backgroundImage={category.backgroundImage?.url}
-				breadcrumbs={breadcrumbs}
-			/>
+			<FashionCategoryHero title={category.name} description={plainDescription} breadcrumbs={breadcrumbs} />
 			<Suspense fallback={<ProductsGridSkeleton />}>
 				<CategoryProducts params={paramsPromise} searchParams={searchParams} />
 			</Suspense>
@@ -130,7 +119,7 @@ async function CategoryProducts({
 	const productCards = products.edges.map((e) => transformToProductCard(e.node, params.channel));
 	const totalCount = products.totalCount ?? productCards.length;
 
-	return isFashionTheme() ? (
+	return (
 		<FashionPlpPage
 			channel={params.channel}
 			products={productCards}
@@ -138,8 +127,6 @@ async function CategoryProducts({
 			totalCount={totalCount}
 			isEmptyCatalog={productCards.length === 0}
 		/>
-	) : (
-		<CategoryPageClient products={productCards} pageInfo={products.pageInfo} totalCount={totalCount} />
 	);
 }
 

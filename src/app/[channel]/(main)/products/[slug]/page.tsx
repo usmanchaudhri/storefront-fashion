@@ -1,36 +1,12 @@
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
 import { type Metadata } from "next";
-import { ErrorBoundary } from "react-error-boundary";
-import edjsHTML from "editorjs-html";
-import xss from "xss";
-
 import { executePublicGraphQL } from "@/lib/graphql";
-import { ProductDetailsDocument, type ProductDetailsQuery } from "@/gql/graphql";
-import { buildPageMetadata, buildProductJsonLd, jsonLdScriptProps } from "@/lib/seo";
+import { ProductDetailsDocument } from "@/gql/graphql";
+import { buildPageMetadata } from "@/lib/seo";
 import { channelHref } from "@/lib/channel-path";
-import { getStorefrontContent, buildPolicyLabelValues } from "@/lib/content/server";
-import { resolveChannelCurrencyFromProduct } from "@/lib/channels/resolve-channel-currency";
 import { CACHE_PROFILES, applyCacheProfile } from "@/lib/cache-manifest";
-import { isFashionTheme } from "@/lib/theme";
 import { FashionProductShell } from "@/ui/components/themes/fashion/pdp/fashion-product-shell";
-import { Breadcrumbs } from "@/ui/components/breadcrumbs";
-import {
-	ProductAttributes,
-	activeGalleryVariant,
-	VariantGalleryDynamic,
-	ProductRouteSkeleton,
-	VariantSectionDynamic,
-	VariantSectionError,
-	VariantSectionSkeleton,
-	getDefaultGalleryImages,
-	PDP_GALLERY_LAYOUT,
-	PDP_LAYOUT_CLASSES,
-} from "@/ui/components/pdp";
-
-// ============================================================================
-// Cached Data Fetching
-// ============================================================================
+import { ProductRouteSkeleton } from "@/ui/components/pdp";
 
 async function getProductData(slug: string, channel: string) {
 	"use cache";
@@ -51,10 +27,6 @@ async function getProductData(slug: string, channel: string) {
 
 	return result.data.product;
 }
-
-// ============================================================================
-// Metadata
-// ============================================================================
 
 export async function generateMetadata(props: {
 	params: Promise<{ slug: string; channel: string }>;
@@ -86,213 +58,13 @@ export async function generateMetadata(props: {
 	});
 }
 
-// NOTE: generateStaticParams is intentionally omitted for product pages.
-// All product pages are generated on-demand via ISR instead.
-
-// ============================================================================
-// Page Component
-// ============================================================================
-
-const parser = edjsHTML();
-
-/**
- * Sync page entry — Suspense while params resolve and cached product data loads.
- * searchParams is passed through without being awaited here or in the shell.
- */
 export default function ProductPage(props: {
 	params: Promise<{ slug: string; channel: string }>;
 	searchParams: Promise<{ variant?: string }>;
 }) {
-	if (isFashionTheme()) {
-		return (
-			<Suspense fallback={<ProductRouteSkeleton surface="page" />}>
-				<FashionProductShell params={props.params} searchParams={props.searchParams} />
-			</Suspense>
-		);
-	}
-
 	return (
 		<Suspense fallback={<ProductRouteSkeleton surface="page" />}>
-			<ProductShell params={props.params} searchParams={props.searchParams} />
+			<FashionProductShell params={props.params} searchParams={props.searchParams} />
 		</Suspense>
-	);
-}
-
-/**
- * Static product shell — only reads route params (cacheable / prerenderable).
- * Dynamic islands (gallery, variant section) read searchParams in nested Suspense.
- */
-async function ProductShell({
-	params: paramsPromise,
-	searchParams,
-}: {
-	params: Promise<{ slug: string; channel: string }>;
-	searchParams: Promise<{ variant?: string }>;
-}) {
-	const params = await paramsPromise;
-	const [product, content] = await Promise.all([
-		getProductData(params.slug, params.channel),
-		getStorefrontContent(params.channel),
-	]);
-
-	if (!product) {
-		notFound();
-	}
-
-	const currency = resolveChannelCurrencyFromProduct(product);
-	const policyLabels = buildPolicyLabelValues(content.policies, { currency });
-	const descriptionHtml = parseDescription(product.description);
-	const productAttributes = extractProductAttributes(product);
-	const careInstructions = extractCareInstructions(product);
-	const defaultImages = getDefaultGalleryImages(product);
-
-	const breadcrumbs = [
-		{ label: "Home", href: channelHref(params.channel, "/") },
-		...(product.category
-			? [
-					{
-						label: product.category.name,
-						href: channelHref(params.channel, `/categories/${product.category.slug}`),
-					},
-				]
-			: []),
-		{ label: product.name },
-	];
-
-	const productJsonLd = buildProductJsonLd({
-		name: product.name,
-		description: product.seoDescription || product.name,
-		images: defaultImages.length > 0 ? defaultImages.map((img) => img.url) : undefined,
-		brand: product.category?.name,
-		url: channelHref(params.channel, `/products/${product.slug}`),
-		priceRange: product.pricing?.priceRange?.start?.gross
-			? {
-					lowPrice: product.pricing.priceRange.start.gross.amount,
-					highPrice:
-						product.pricing.priceRange.stop?.gross?.amount || product.pricing.priceRange.start.gross.amount,
-					currency: product.pricing.priceRange.start.gross.currency,
-				}
-			: null,
-		inStock: product.variants?.some((v) => v.quantityAvailable) ?? false,
-		variantCount: product.variants?.length ?? 0,
-	});
-
-	const lcpImage = defaultImages[0];
-	const showGalleryChrome = defaultImages.length > 1;
-	const layout = PDP_LAYOUT_CLASSES[PDP_GALLERY_LAYOUT];
-	const { Fallback: GalleryFallback } = activeGalleryVariant();
-	const galleryFallback = lcpImage ? (
-		<GalleryFallback
-			src={lcpImage.url}
-			alt={lcpImage.alt ?? product.name}
-			imageCount={defaultImages.length}
-			showChrome={showGalleryChrome}
-		/>
-	) : null;
-
-	const productAttributesNode = (
-		<ProductAttributes
-			descriptionHtml={descriptionHtml}
-			attributes={productAttributes}
-			careInstructions={careInstructions}
-			policyLabels={policyLabels}
-		/>
-	);
-
-	return (
-		<div className="flex min-h-screen flex-col bg-background">
-			{lcpImage && <link rel="preload" as="image" href={lcpImage.url} fetchPriority="high" />}
-			{productJsonLd && <script {...jsonLdScriptProps(productJsonLd)} />}
-
-			<main className={layout.main}>
-				<div className="mb-6 hidden sm:block">
-					<Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
-				</div>
-
-				<div className={layout.grid}>
-					<div className={layout.galleryColumn}>
-						<Suspense fallback={galleryFallback}>
-							<VariantGalleryDynamic product={product} searchParams={searchParams} />
-						</Suspense>
-					</div>
-
-					<div className={layout.infoColumn}>
-						<h1 className="order-2 text-balance text-3xl font-semibold tracking-tight lg:text-4xl">
-							{product.name}
-						</h1>
-
-						<ErrorBoundary FallbackComponent={VariantSectionError}>
-							<Suspense fallback={<VariantSectionSkeleton />}>
-								<VariantSectionDynamic
-									product={product}
-									channel={params.channel}
-									searchParams={searchParams}
-								/>
-							</Suspense>
-						</ErrorBoundary>
-
-						{layout.attributesPlacement === "info" && (
-							<div className="order-4 mt-6">{productAttributesNode}</div>
-						)}
-					</div>
-
-					{layout.attributesPlacement === "gallery" && layout.attributesGalleryBlock && (
-						<div className={layout.attributesGalleryBlock}>{productAttributesNode}</div>
-					)}
-				</div>
-			</main>
-		</div>
-	);
-}
-
-// ============================================================================
-// Helper Functions
-// ============================================================================
-
-function parseDescription(description: string | null | undefined): string[] | null {
-	if (!description) return null;
-
-	try {
-		const parsed = parser.parse(JSON.parse(description));
-		return parsed.map((html: string) => xss(html)).filter(Boolean);
-	} catch {
-		return [xss(`<p>${description}</p>`)].filter(Boolean);
-	}
-}
-
-function extractProductAttributes(product: NonNullable<ProductDetailsQuery["product"]>) {
-	const variantAttributeSlugs = ["size", "color", "colour", "variant", "bundle"];
-	const internalAttributeSlugs = ["care-instructions", "care"];
-
-	return (product.attributes || [])
-		.filter((attr) => attr.attribute.name)
-		.filter((attr) => !variantAttributeSlugs.includes((attr.attribute.slug ?? "").toLowerCase()))
-		.filter((attr) => !internalAttributeSlugs.includes((attr.attribute.slug ?? "").toLowerCase()))
-		.map((attr) => ({
-			name: attr.attribute.name!,
-			value:
-				attr.values.length === 1
-					? attr.values[0]?.name ?? ""
-					: attr.values.map((v) => v.name ?? "").filter(Boolean),
-		}))
-		.filter((attr) => {
-			if (Array.isArray(attr.value)) return attr.value.length > 0;
-			return attr.value !== "";
-		});
-}
-
-function extractCareInstructions(product: NonNullable<ProductDetailsQuery["product"]>): string | null {
-	const careAttr = (product.attributes || []).find(
-		(attr) =>
-			attr.attribute.slug === "care-instructions" ||
-			attr.attribute.slug === "care" ||
-			(attr.attribute.name ?? "").toLowerCase().includes("care"),
-	);
-
-	return (
-		careAttr?.values
-			.map((v) => v.name)
-			.filter(Boolean)
-			.join(". ") || null
 	);
 }

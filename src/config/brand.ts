@@ -1,79 +1,15 @@
 /**
- * Brand Configuration
- *
- * Centralized branding settings for the storefront.
- * Update these values when customizing for a new store.
- *
- * @example
- * ```tsx
- * import { brandConfig } from "@/config/brand";
- *
- * <title>{brandConfig.siteName}</title>
- * <p>© {new Date().getFullYear()} {brandConfig.copyrightHolder}</p>
- * ```
+ * Brand configuration — Klothing Fashion storefront.
  */
 
-export const brandConfig = {
-	/** Site name used in titles, metadata, and headers */
-	siteName: "Kpure Store",
+import { fashionBrandConfig, getFashionCopyrightText } from "@/config/themes/fashion/brand";
 
-	/** Legal entity name for copyright notices */
-	copyrightHolder: "Kaya Pure",
+export const brandConfig = fashionBrandConfig;
 
-	/** Organization name for structured data (JSON-LD) */
-	organizationName: "Kpure",
-
-	/** Default brand name for products without a brand */
-	defaultBrand: "Kaya Pure",
-
-	/** Tagline/description for the store */
-	tagline: "Premium products with exceptional quality. Discover our curated collection.",
-
-	/** Homepage meta description */
-	description: "Starter pack for building performant e-commerce experiences with Saleor.",
-
-	/**
-	 * Homepage hero banner (above featured products).
-	 * Optional background: set `NEXT_PUBLIC_HOME_HERO_IMAGE_URL` to a `/public/...` path
-	 * or an allowed `next/image` host (e.g. Saleor media).
-	 */
-	homeHero: {
-		eyebrow: "New season",
-		title: "Pure routines. Real results.",
-		subtitle: "Explore curated gummies, shots, and drops — crafted for clarity, focus, and everyday balance.",
-		ctaLabel: "Shop all",
-		/** App-relative path; channel is prefixed at render time */
-		ctaHref: "/products",
-	},
-
-	/** Logo aria-label for accessibility */
-	logoAriaLabel: "KayaPure",
-
-	/** Title template - %s will be replaced with page title */
-	titleTemplate: "%s | Kaya Pure",
-
-	/** Social media handles */
-	social: {
-		/** Twitter/X handle (without @) - set to null to disable */
-		twitter: null as string | null,
-		/** Instagram handle (without @) - set to null to disable */
-		instagram: null as string | null,
-		/** Facebook page URL - set to null to disable */
-		facebook: null as string | null,
-	},
-} as const;
-
-/**
- * Helper to format page title using brand template.
- */
 export function formatPageTitle(title: string): string {
-	return brandConfig.titleTemplate.replace("%s", title);
+	return fashionBrandConfig.titleTemplate.replace("%s", title);
 }
 
-/**
- * Get copyright text with specified year.
- * CopyrightText uses NEXT_PUBLIC_COPYRIGHT_YEAR (set at Docker build time).
- */
 export function getCopyrightText(year: number): string {
-	return `© ${year} ${brandConfig.copyrightHolder}. All rights reserved.`;
+	return getFashionCopyrightText(year);
 }

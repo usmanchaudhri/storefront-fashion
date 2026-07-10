@@ -1,5 +1,3 @@
-export { CategoryHero } from "./category-hero";
-export { CategoryHeroRouter } from "./category-hero-router";
 export { PageHeader } from "./page-header";
 export { ProductCard, type ProductCardData } from "./product-card";
 export { ProductGrid, type ProductGridDesktopColumns } from "./product-grid";
