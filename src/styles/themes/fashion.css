@@ -51,6 +51,8 @@
 	--header-height: calc(var(--announcement-bar-height) + var(--header-main-height));
 	--chrome-offset: var(--header-height);
 	--pdp-immersive-reserved: 9.5rem;
+	/* PDP gallery — room for breadcrumbs, title, price, and add-to-cart on first fold */
+	--fashion-pdp-fold-reserve: 11rem;
 
 	/* --- Typography — compact editorial scale (open, uncluttered) --- */
 	--font-sans-theme: var(--font-libre-baskerville), "Libre Baskerville", Georgia, serif;
@@ -154,8 +156,26 @@
 }
 
 [data-theme="fashion"] .fashion-nav-link:hover,
-[data-theme="fashion"] .fashion-nav-link[data-active="true"] {
+[data-theme="fashion"] .fashion-nav-link[data-active="true"],
+[data-theme="fashion"] .fashion-nav-link.text-brand-orange-dark {
 	color: var(--brand-orange-dark);
+}
+
+/* Header nav — fast hover mega menus (OrangeShine-style) */
+[data-theme="fashion"] .fashion-nav-hover-panel {
+	transition: opacity 100ms ease-out;
+}
+
+[data-theme="fashion"] .fashion-nav-panel {
+	border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+	border-radius: var(--radius-card);
+	background-color: #fff;
+	box-shadow: 0 8px 24px rgba(61, 52, 41, 0.07);
+}
+
+[data-theme="fashion"] .fashion-nav-panel-link:hover,
+[data-theme="fashion"] .fashion-nav-panel-heading:hover {
+	background-color: color-mix(in srgb, var(--secondary) 55%, transparent);
 }
 
 [data-theme="fashion"] .fashion-footer {
@@ -173,6 +193,45 @@
 [data-theme="fashion"] .fashion-category-card {
 	border-radius: var(--radius-card);
 	overflow: hidden;
+}
+
+/* Best selling brands — standout homepage band */
+[data-theme="fashion"] .fashion-brands-section {
+	background: linear-gradient(
+		180deg,
+		color-mix(in srgb, var(--secondary) 55%, var(--background)) 0%,
+		color-mix(in srgb, var(--brand-orange) 6%, var(--secondary)) 50%,
+		color-mix(in srgb, var(--secondary) 55%, var(--background)) 100%
+	);
+}
+
+[data-theme="fashion"] .fashion-brand-card {
+	border: 1px solid color-mix(in srgb, var(--brand-orange-dark) 18%, var(--border));
+	box-shadow: 0 8px 28px color-mix(in srgb, var(--brand-orange-dark) 10%, transparent);
+	transition:
+		box-shadow 200ms ease,
+		border-color 200ms ease,
+		transform 200ms ease;
+}
+
+[data-theme="fashion"] .fashion-brand-card:hover {
+	border-color: color-mix(in srgb, var(--brand-orange-dark) 45%, var(--border));
+	box-shadow: 0 14px 36px color-mix(in srgb, var(--brand-orange-dark) 18%, transparent);
+	transform: translateY(-2px);
+}
+
+[data-theme="fashion"] .fashion-brand-name-highlight {
+	display: inline;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	padding: 0.12em 0.4em;
+	color: #fff;
+	background: linear-gradient(
+		to bottom,
+		color-mix(in srgb, var(--brand-orange) 92%, #000) 0%,
+		var(--brand-orange-dark) 100%
+	);
+	box-shadow: 0 2px 10px color-mix(in srgb, var(--brand-orange-dark) 35%, transparent);
 }
 
 [data-theme="fashion"] .fashion-announcement-bar {
@@ -202,6 +261,7 @@
 /* Catalog & product imagery — subtle aged patina sitewide */
 [data-theme="fashion"] main article.group .aspect-\[3\/4\] img,
 [data-theme="fashion"] .fashion-category-card img,
+[data-theme="fashion"] .fashion-brand-card img,
 [data-theme="fashion"] .fashion-hero img {
 	filter: var(--fashion-vintage-image-filter);
 }
@@ -266,8 +326,39 @@
 	opacity: 0.9;
 }
 
-/* PDP gallery — vintage patina */
-[data-theme="fashion"] .fashion-pdp .aspect-\[3\/4\] img {
+/* PDP gallery — compact square frame (ThredUp-style), full product visible */
+[data-theme="fashion"] .fashion-pdp-gallery-frame {
+	position: relative;
+	display: block;
+	width: 100%;
+	max-width: min(100%, 22rem);
+	margin-inline: auto;
+	aspect-ratio: 1;
+	max-height: min(68vw, 18.5rem);
+	overflow: hidden;
+	border-radius: var(--radius-card);
+	border: 1px solid var(--border);
+	background-color: var(--card);
+	cursor: zoom-in;
+}
+
+@media (min-width: 640px) {
+	[data-theme="fashion"] .fashion-pdp-gallery-frame {
+		max-width: min(100%, 24rem);
+		max-height: min(52vw, 22rem);
+	}
+}
+
+@media (min-width: 1024px) {
+	[data-theme="fashion"] .fashion-pdp-gallery-frame {
+		max-width: 26rem;
+		margin-inline: 0;
+		max-height: min(calc(100svh - var(--chrome-offset) - var(--fashion-pdp-fold-reserve)), 26rem);
+	}
+}
+
+[data-theme="fashion"] .fashion-pdp-gallery-frame img {
+	object-fit: contain;
 	filter: var(--fashion-vintage-image-filter);
 }
 

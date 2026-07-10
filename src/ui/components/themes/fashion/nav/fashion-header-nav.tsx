@@ -1,4 +1,5 @@
-import { getFashionNavItems } from "./get-fashion-nav-items";
+import { getFashionNavCategoryColumns } from "./get-fashion-nav-items";
+import { FashionCategoriesDropdown } from "./fashion-categories-dropdown";
 import { FashionNavDropdown } from "./fashion-nav-dropdown";
 import { fashionNavBrands } from "@/config/themes/fashion/brands";
 import { getFashionNavSuppliers } from "@/config/themes/fashion/nav-suppliers";
@@ -14,12 +15,12 @@ function NavMenuSkeleton() {
 }
 
 export async function FashionHeaderNav({ channel }: { channel: string }) {
-	const categoryItems = await getFashionNavItems(channel);
+	const categoryColumns = await getFashionNavCategoryColumns(channel);
 	const supplierItems = getFashionNavSuppliers();
 
 	return (
-		<nav className="flex shrink-0 items-center gap-0.5" aria-label="Main">
-			<FashionNavDropdown channel={channel} label="Categories" items={categoryItems} />
+		<nav className="flex shrink-0 items-center gap-1 sm:gap-1.5" aria-label="Main">
+			<FashionCategoriesDropdown channel={channel} columns={categoryColumns} />
 			<FashionNavDropdown channel={channel} label="Brands" items={fashionNavBrands} />
 			<FashionNavDropdown channel={channel} label="Suppliers" items={supplierItems} />
 		</nav>

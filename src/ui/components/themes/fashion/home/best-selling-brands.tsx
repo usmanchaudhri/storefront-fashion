@@ -5,14 +5,17 @@ import { fashionHomeBestSellingBrands } from "@/config/themes/fashion/home-brand
 
 export function BestSellingBrands({ channel }: { channel: string }) {
 	return (
-		<section className="bg-background py-section-sm" aria-label="Best selling brands">
+		<section
+			className="fashion-brands-section border-y border-border py-section-md"
+			aria-label="Best selling brands"
+		>
 			<div className="container-content">
-				<div className="mb-6 flex items-end justify-between gap-4">
+				<div className="mb-8 flex items-end justify-between gap-4 sm:mb-10">
 					<div>
-						<p className="font-nav text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-							Brands
+						<p className="font-nav text-xs font-semibold uppercase tracking-[0.22em] text-brand-orange-dark">
+							Featured
 						</p>
-						<h2 className="mt-1 font-display text-base font-semibold italic tracking-tight text-foreground sm:text-lg">
+						<h2 className="mt-2 font-display text-2xl font-semibold italic tracking-tight text-foreground sm:text-3xl">
 							Best selling brands
 						</h2>
 					</div>
@@ -20,14 +23,14 @@ export function BestSellingBrands({ channel }: { channel: string }) {
 						href="/products"
 						channel={channel}
 						prefetch={false}
-						className="hidden items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-brand-orange-dark sm:inline-flex"
+						className="hidden items-center gap-1.5 rounded-sm border border-border bg-card px-4 py-2 font-nav text-sm font-medium text-foreground transition-colors hover:border-brand-orange-dark hover:text-brand-orange-dark sm:inline-flex"
 					>
 						Shop all
 						<ArrowUpRight className="h-4 w-4" aria-hidden />
 					</LinkWithChannel>
 				</div>
 
-				<div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+				<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
 					{fashionHomeBestSellingBrands.map((brand) => (
 						<BrandImageCard key={brand.name} channel={channel} {...brand} />
 					))}
@@ -57,26 +60,32 @@ function BrandImageCard({
 			channel={channel}
 			href={href}
 			prefetch={false}
-			className="fashion-category-card group relative block aspect-[4/5] max-h-56 overflow-hidden bg-neutral-200 sm:max-h-64"
+			className="fashion-brand-card fashion-category-card group relative block aspect-[3/4] min-h-[220px] overflow-hidden bg-neutral-200 sm:min-h-[300px] lg:min-h-[360px]"
 		>
 			<Image
 				src={image}
 				alt={imageAlt}
 				fill
-				sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+				sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 18vw"
 				className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
 			/>
-			<div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-			<div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5">
-				<p className="font-nav text-[0.6rem] font-medium uppercase tracking-[0.12em] text-white/70 sm:text-[0.65rem]">
+			<div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/5" />
+			<div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+				<p className="font-nav text-[0.65rem] font-medium uppercase tracking-[0.14em] text-white/75 sm:text-xs">
 					{subtitle}
 				</p>
-				<div className="mt-0.5 flex items-center justify-between gap-1.5">
-					<h3 className="font-display text-xs font-semibold text-white sm:text-sm">{name}</h3>
-					<ArrowUpRight
-						className="h-3.5 w-3.5 shrink-0 text-white/80 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-						aria-hidden
-					/>
+				<div className="mt-2 flex items-end justify-between gap-2">
+					<h3 className="min-w-0">
+						<span className="fashion-brand-name-highlight font-display text-lg font-bold italic leading-tight sm:text-xl lg:text-2xl">
+							{name}
+						</span>
+					</h3>
+					<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors group-hover:border-brand-orange group-hover:bg-brand-orange">
+						<ArrowUpRight
+							className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+							aria-hidden
+						/>
+					</span>
 				</div>
 			</div>
 		</LinkWithChannel>

@@ -126,7 +126,7 @@ export const fashionPlaceholderProducts: PlaceholderCatalog = {
 			price: 8,
 			currency: "USD",
 			image: "/fashion/products/socks-1.jpg",
-			imageAlt: "Stack of ribbed cotton socks",
+			imageAlt: "Adidas crew socks set in a branded box",
 			condition: "Like new",
 		},
 		{
@@ -136,7 +136,7 @@ export const fashionPlaceholderProducts: PlaceholderCatalog = {
 			price: 10,
 			currency: "USD",
 			image: "/fashion/products/socks-2.jpg",
-			imageAlt: "Colorful striped ankle socks paired together",
+			imageAlt: "Colorful patterned crew socks in a flat lay",
 			condition: "Pre-loved",
 		},
 		{
@@ -146,7 +146,7 @@ export const fashionPlaceholderProducts: PlaceholderCatalog = {
 			price: 12,
 			currency: "USD",
 			image: "/fashion/products/socks-3.jpg",
-			imageAlt: "Thick wool blend socks on a wooden surface",
+			imageAlt: "Ribbed crew socks styled with sandals and denim",
 			condition: "Gently used",
 		},
 		{
@@ -156,8 +156,18 @@ export const fashionPlaceholderProducts: PlaceholderCatalog = {
 			price: 7,
 			currency: "USD",
 			image: "/fashion/products/socks-4.jpg",
-			imageAlt: "White crew socks with light wear",
+			imageAlt: "White crew socks with striped detail and black sneakers",
 			condition: "Pre-loved",
+		},
+		{
+			id: "ph-socks-5",
+			name: "Everyday ankle socks",
+			slug: "everyday-ankle-socks",
+			price: 9,
+			currency: "USD",
+			image: "/fashion/products/socks-5.jpg",
+			imageAlt: "White ribbed crew socks styled with sneakers",
+			condition: "Like new",
 		},
 	],
 	jeans: [

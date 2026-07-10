@@ -1,7 +1,12 @@
 import { executePublicGraphQL } from "@/lib/graphql";
 import { FashionNavCategoriesDocument } from "@/gql/graphql";
 import { CACHE_PROFILES, applyCacheProfile } from "@/lib/cache-manifest";
-import { fashionNavRootCategorySlugs, type FashionNavItem } from "@/config/themes/fashion/nav";
+import {
+	fashionNavRootCategorySlugs,
+	type FashionNavCategoryColumn,
+	type FashionNavItem,
+	type FashionNavRootCategorySlug,
+} from "@/config/themes/fashion/nav";
 
 export type FashionNavItemResolved = FashionNavItem;
 
@@ -18,24 +23,36 @@ type CategoryNode = {
 	} | null;
 } | null;
 
-function categoryToNavItems(category: CategoryNode, sectionStart = false): FashionNavItemResolved[] {
+function categoryToColumn(category: CategoryNode): FashionNavCategoryColumn | null {
 	if (!category) {
-		return [];
+		return null;
 	}
 
+	return {
+		name: category.name,
+		slug: category.slug,
+		href: `/categories/${category.slug}`,
+		children: (category.children?.edges ?? []).map(({ node }) => ({
+			name: node.name,
+			href: `/categories/${node.slug}`,
+		})),
+	};
+}
+
+function columnToNavItems(column: FashionNavCategoryColumn, sectionStart = false): FashionNavItemResolved[] {
 	const items: FashionNavItemResolved[] = [
 		{
-			name: category.name,
-			href: `/categories/${category.slug}`,
+			name: column.name,
+			href: column.href,
 			isSectionLabel: true,
 			sectionStart,
 		},
 	];
 
-	for (const { node } of category.children?.edges ?? []) {
+	for (const child of column.children) {
 		items.push({
-			name: node.name,
-			href: `/categories/${node.slug}`,
+			name: child.name,
+			href: child.href,
 			indent: true,
 		});
 	}
@@ -43,17 +60,23 @@ function categoryToNavItems(category: CategoryNode, sectionStart = false): Fashi
 	return items;
 }
 
-/** Women & Apparel plus sub-categories from Saleor — sole source for the Categories menu. */
-export async function getFashionNavItems(channel: string): Promise<FashionNavItemResolved[]> {
+function flattenNavColumns(columns: FashionNavCategoryColumn[]): FashionNavItemResolved[] {
+	return columns.flatMap((column, index) => columnToNavItems(column, index > 0));
+}
+
+/** Root categories + sub-categories from Saleor — used by the Categories mega menu. */
+export async function getFashionNavCategoryColumns(channel: string): Promise<FashionNavCategoryColumn[]> {
 	"use cache";
 	applyCacheProfile(CACHE_PROFILES.navigation, `fashion-nav-categories:${channel}`);
 
-	const [womenSlug, apparelSlug] = fashionNavRootCategorySlugs;
+	const [womenSlug, menSlug, apparelSlug, accessoriesSlug] = fashionNavRootCategorySlugs;
 
 	const result = await executePublicGraphQL(FashionNavCategoriesDocument, {
 		variables: {
 			womenSlug,
+			menSlug,
 			apparelSlug,
+			accessoriesSlug,
 			first: 50,
 		},
 		revalidate: 60 * 60,
@@ -63,8 +86,15 @@ export async function getFashionNavItems(channel: string): Promise<FashionNavIte
 		return [];
 	}
 
-	const womenItems = categoryToNavItems(result.data.women ?? null);
-	const apparelItems = categoryToNavItems(result.data.apparel ?? null, womenItems.length > 0);
+	const data = result.data;
 
-	return [...womenItems, ...apparelItems];
+	return fashionNavRootCategorySlugs
+		.map((slug) => categoryToColumn(data[slug as FashionNavRootCategorySlug] ?? null))
+		.filter((column): column is FashionNavCategoryColumn => column !== null);
+}
+
+/** Flat list for mobile / legacy vertical nav. */
+export async function getFashionNavItems(channel: string): Promise<FashionNavItemResolved[]> {
+	const columns = await getFashionNavCategoryColumns(channel);
+	return flattenNavColumns(columns);
 }
