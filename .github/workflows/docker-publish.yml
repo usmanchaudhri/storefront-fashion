@@ -39,6 +39,6 @@ jobs:
           build-args: |
             NEXT_PUBLIC_SALEOR_API_URL=https://api.kayapure.com/graphql/
             NEXT_PUBLIC_STOREFRONT_URL=https://storefront.kayapure.com
-            NEXT_PUBLIC_DEFAULT_CHANNEL=default-channel
+            NEXT_PUBLIC_DEFAULT_CHANNEL=channel-d2c
           cache-from: type=gha
           cache-to: type=gha,mode=max
