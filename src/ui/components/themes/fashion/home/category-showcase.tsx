@@ -14,7 +14,7 @@ export function CategoryShowcase({ channel }: { channel: string }) {
 						<p className="font-nav text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
 							Collections
 						</p>
-						<h2 className="mt-1 font-display text-base font-semibold italic tracking-tight text-foreground sm:text-lg">
+						<h2 className="mt-1 font-display text-xl font-semibold italic tracking-tight text-foreground sm:text-2xl lg:text-3xl">
 							Shop the edit
 						</h2>
 					</div>
@@ -29,7 +29,7 @@ export function CategoryShowcase({ channel }: { channel: string }) {
 					</LinkWithChannel>
 				</div>
 
-				<div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+				<div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2">
 					{fashionHomeCategories.slice(0, 4).map((category) => (
 						<CategoryImageCard key={category.href} channel={channel} {...category} />
 					))}

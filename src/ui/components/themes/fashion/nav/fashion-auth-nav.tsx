@@ -6,9 +6,9 @@ import { UserMenu } from "@/ui/components/nav/components/user-menu/user-menu";
 
 function AuthNavSkeleton() {
 	return (
-		<div className="flex items-center gap-1.5">
-			<span className="inline-block h-8 w-14 animate-pulse rounded bg-muted" />
-			<span className="inline-block h-8 w-16 animate-pulse rounded bg-muted" />
+		<div className="flex items-center gap-2">
+			<span className="inline-block h-7 w-12 animate-pulse rounded-sm bg-secondary" />
+			<span className="inline-block h-7 w-14 animate-pulse rounded-sm bg-secondary" />
 		</div>
 	);
 }
@@ -35,21 +35,11 @@ export async function FashionAuthNav({ channel }: { channel: string }) {
 	}
 
 	return (
-		<div className="flex items-center gap-1 sm:gap-1.5">
-			<LinkWithChannel
-				href="/login"
-				channel={channel}
-				prefetch={false}
-				className="inline-flex h-8 items-center rounded-sm px-2.5 font-nav text-xs font-medium uppercase tracking-wide text-foreground transition-colors hover:bg-accent hover:text-accent-foreground sm:px-3"
-			>
+		<div className="flex items-center gap-2">
+			<LinkWithChannel href="/login" channel={channel} prefetch={false} className="fashion-auth-login">
 				Log in
 			</LinkWithChannel>
-			<LinkWithChannel
-				href="/signup"
-				channel={channel}
-				prefetch={false}
-				className="inline-flex h-8 items-center rounded-sm bg-primary px-3 font-nav text-xs font-medium uppercase tracking-wide text-primary-foreground transition-opacity hover:opacity-90 sm:px-3.5"
-			>
+			<LinkWithChannel href="/signup" channel={channel} prefetch={false} className="fashion-auth-signup">
 				Sign up
 			</LinkWithChannel>
 		</div>

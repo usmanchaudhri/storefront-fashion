@@ -76,7 +76,7 @@ export async function FashionFeaturedRow({ channel }: { channel: string }) {
 						<p className="font-nav text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
 							{section.subtitle}
 						</p>
-						<h2 className="mt-1 font-display text-base font-semibold italic tracking-tight text-foreground sm:text-lg">
+						<h2 className="mt-1 font-display text-xl font-semibold italic tracking-tight text-foreground sm:text-2xl lg:text-3xl">
 							{section.title}
 						</h2>
 					</div>
@@ -91,7 +91,7 @@ export async function FashionFeaturedRow({ channel }: { channel: string }) {
 					</LinkWithChannel>
 				</div>
 
-				<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+				<div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-4 xl:grid-cols-5">
 					{products.map((product, index) => (
 						<FashionProductCard
 							key={product.id}
@@ -112,7 +112,7 @@ export function FashionFeaturedRowSkeleton() {
 		<div className="border-t border-border bg-card py-section-sm">
 			<div className="container-content">
 				<div className="mb-6 h-8 w-40 animate-pulse rounded bg-secondary" />
-				<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+				<div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-4 xl:grid-cols-5">
 					{Array.from({ length: 5 }).map((_, i) => (
 						<div key={i} className="aspect-[3/4] animate-pulse rounded-sm bg-secondary" />
 					))}

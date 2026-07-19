@@ -21,12 +21,12 @@ export function FashionAnnouncementBar({ channel }: Props) {
 
 	return (
 		<div
-			className="fashion-announcement-bar relative flex items-center justify-center px-10 py-1.5 text-center text-[0.6875rem] font-medium"
+			className="fashion-announcement-bar relative flex items-center justify-center px-12 py-2 text-center text-[0.6875rem] font-medium"
 			style={{ minHeight: "var(--announcement-bar-height)" }}
 		>
 			<Link
 				href={channelHref(channel, promo.href)}
-				className="font-nav uppercase tracking-[0.14em] transition-colors hover:text-brand-orange"
+				className="font-nav uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-brand-orange-dark"
 			>
 				{promo.message}
 			</Link>
@@ -34,8 +34,8 @@ export function FashionAnnouncementBar({ channel }: Props) {
 				type="button"
 				onClick={() => setDismissed(true)}
 				className={cn(
-					"absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-current opacity-70 transition-colors",
-					"hover:bg-white/10 hover:opacity-100",
+					"absolute right-3 top-1/2 -translate-y-1/2 rounded p-1.5 text-muted-foreground opacity-70 transition-colors",
+					"hover:bg-secondary hover:text-foreground hover:opacity-100",
 				)}
 				aria-label="Dismiss announcement"
 			>

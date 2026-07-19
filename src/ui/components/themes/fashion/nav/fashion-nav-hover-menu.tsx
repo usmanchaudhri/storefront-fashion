@@ -96,7 +96,7 @@ export function FashionNavHoverMenu({
 			<button
 				type="button"
 				className={cn(
-					"fashion-nav-link inline-flex shrink-0 items-center gap-1 rounded-sm px-2.5 py-2",
+					"fashion-nav-link inline-flex shrink-0 items-center gap-1 rounded-sm px-2 py-1.5",
 					"transition-colors duration-100",
 					"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
 					open && "text-brand-orange-dark",
@@ -108,7 +108,7 @@ export function FashionNavHoverMenu({
 				{label}
 				<ChevronDown
 					className={cn(
-						"h-3 w-3 shrink-0 opacity-60 transition-transform duration-100",
+						"h-3 w-3 shrink-0 opacity-50 transition-transform duration-100",
 						open && "rotate-180",
 					)}
 					aria-hidden

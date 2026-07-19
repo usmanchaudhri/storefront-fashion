@@ -28,8 +28,8 @@ export function FashionLogo({ channel, className, variant = "header", size = "de
 				className={cn(
 					"font-display font-semibold italic tracking-tight",
 					isFooter && "text-lg sm:text-xl",
-					isCompact && "text-sm sm:text-base",
-					!isFooter && !isCompact && "text-lg sm:text-xl",
+					isCompact && "text-[0.9375rem] sm:text-base",
+					!isFooter && !isCompact && "text-base sm:text-lg",
 				)}
 			>
 				<span className="text-brand-orange-dark">Klothing</span>

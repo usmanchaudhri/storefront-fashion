@@ -124,12 +124,12 @@ export function FashionSearchAutocomplete({ channel, className, compact = false 
 						onFocus={() => {
 							if (results.length > 0) setIsOpen(true);
 						}}
-						placeholder="Search pre-loved pieces..."
+						placeholder="Search pieces..."
 						autoComplete="off"
 						className={cn(
-							"h-9 w-full rounded-sm border border-border bg-secondary py-2 pl-9 pr-3 text-xs text-foreground transition-all",
-							"placeholder:text-muted-foreground focus:border-brand-orange-dark focus:bg-card focus:outline-none focus:ring-1 focus:ring-ring",
-							compact && "sm:text-xs",
+							"h-[1.875rem] w-full rounded-sm border border-border py-1.5 pl-8 pr-2.5 text-[0.6875rem] text-foreground transition-all",
+							"placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring",
+							compact && "sm:text-[0.6875rem]",
 						)}
 					/>
 				</label>

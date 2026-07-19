@@ -103,7 +103,9 @@ export async function FashionCategoryProducts({ channel }: { channel: string }) 
 			{visibleRows.map((row) => (
 				<article key={row.slug}>
 					<div className="mb-4 flex items-center justify-between gap-3">
-						<h3 className="font-display text-sm font-semibold text-foreground sm:text-base">{row.title}</h3>
+						<h3 className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl lg:text-2xl">
+							{row.title}
+						</h3>
 						<LinkWithChannel
 							href={row.href}
 							channel={channel}
@@ -115,7 +117,7 @@ export async function FashionCategoryProducts({ channel }: { channel: string }) 
 						</LinkWithChannel>
 					</div>
 
-					<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+					<div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-5">
 						{row.products.map((product, index) => (
 							<FashionProductCard
 								key={product.id}
@@ -138,7 +140,7 @@ export function FashionCategoryProductsSkeleton() {
 			{fashionHomeProductCategories.slice(0, 3).map((category) => (
 				<div key={category.slug}>
 					<div className="mb-4 h-6 w-28 animate-pulse rounded bg-secondary" />
-					<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+					<div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-5">
 						{Array.from({ length: 5 }).map((_, i) => (
 							<div key={i} className="aspect-[3/4] animate-pulse rounded-lg bg-secondary" />
 						))}

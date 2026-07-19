@@ -33,8 +33,8 @@ async function MainLayout({
 	return (
 		<>
 			<Header channel={channel} />
-			<div className="flex min-h-[calc(100dvh-var(--chrome-offset))] flex-col">
-				<main className="flex-1">
+			<div className="flex min-h-[calc(100dvh-var(--chrome-offset))] flex-col bg-white">
+				<main className="flex-1 bg-white">
 					<Suspense fallback={null}>{children}</Suspense>
 				</main>
 				<Suspense fallback={<footer className="h-16 bg-foreground" aria-hidden="true" />}>
@@ -58,8 +58,8 @@ function MainLayoutSkeleton() {
 				style={{ minHeight: "var(--header-height)" }}
 				aria-hidden="true"
 			/>
-			<div className="flex min-h-[calc(100dvh-var(--chrome-offset))] flex-col">
-				<main className="flex-1" />
+			<div className="flex min-h-[calc(100dvh-var(--chrome-offset))] flex-col bg-white">
+				<main className="flex-1 bg-white" />
 				<footer className="h-16 bg-foreground" aria-hidden="true" />
 			</div>
 		</>

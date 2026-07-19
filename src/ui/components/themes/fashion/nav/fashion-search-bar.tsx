@@ -13,7 +13,7 @@ export function FashionSearchBar({ channel, className, compact = false }: Props)
 		<div
 			className={cn(
 				compact &&
-					"shrink-0 [&_form]:w-full [&_form]:max-w-none [&_input]:h-9 [&_input]:py-2 [&_input]:pl-9 [&_input]:pr-3 [&_svg]:h-3.5 [&_svg]:w-3.5",
+					"min-w-0 [&_form]:w-full [&_form]:max-w-none [&_input]:h-[1.875rem] [&_input]:py-1.5 [&_input]:pl-8 [&_input]:pr-2.5 [&_svg]:h-3 [&_svg]:w-3",
 				!compact && "w-full max-w-xl",
 				className,
 			)}

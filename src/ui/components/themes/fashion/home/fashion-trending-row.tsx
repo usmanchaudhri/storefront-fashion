@@ -74,7 +74,7 @@ export async function FashionTrendingRow({ channel }: { channel: string }) {
 						<p className="font-nav text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
 							{section.subtitle}
 						</p>
-						<h2 className="mt-1 font-display text-base font-semibold italic tracking-tight text-foreground sm:text-lg">
+						<h2 className="mt-1 font-display text-xl font-semibold italic tracking-tight text-foreground sm:text-2xl lg:text-3xl">
 							{section.title}
 						</h2>
 					</div>
@@ -89,7 +89,7 @@ export async function FashionTrendingRow({ channel }: { channel: string }) {
 					</LinkWithChannel>
 				</div>
 
-				<div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4 xl:grid-cols-5">
+				<div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 xl:grid-cols-5">
 					{products.map((product, index) => (
 						<div key={product.id} className="w-[42vw] shrink-0 sm:w-auto">
 							<FashionProductCard

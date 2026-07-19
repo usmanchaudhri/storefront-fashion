@@ -19,7 +19,7 @@ export function FashionProductGrid({
 }: FashionProductGridProps) {
 	return (
 		<div
-			className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5"
+			className="grid w-full grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-4 lg:gap-2.5 xl:grid-cols-5"
 			data-testid="ProductList"
 		>
 			{products.map((product, index) => (

@@ -19,7 +19,7 @@ export async function FashionHeaderNav({ channel }: { channel: string }) {
 	const supplierItems = getFashionNavSuppliers();
 
 	return (
-		<nav className="flex shrink-0 items-center gap-1 sm:gap-1.5" aria-label="Main">
+		<nav className="flex shrink-0 items-center gap-0.5 sm:gap-1" aria-label="Main">
 			<FashionCategoriesDropdown channel={channel} columns={categoryColumns} />
 			<FashionNavDropdown channel={channel} label="Brands" items={fashionNavBrands} />
 			<FashionNavDropdown channel={channel} label="Suppliers" items={supplierItems} />

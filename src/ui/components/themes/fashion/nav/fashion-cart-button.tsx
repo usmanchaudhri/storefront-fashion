@@ -15,10 +15,10 @@ export function FashionCartButton({ itemCount }: FashionCartButtonProps) {
 			type="button"
 			onClick={openCart}
 			data-testid="CartNavItem"
-			className="relative inline-flex h-9 w-9 items-center justify-center rounded-md transition-colors hover:bg-accent hover:text-accent-foreground"
+			className="relative inline-flex h-[1.875rem] w-[1.875rem] items-center justify-center rounded-sm text-foreground transition-colors hover:bg-[color-mix(in_srgb,var(--brand-orange)_8%,#fff)] hover:text-brand-orange-dark"
 			aria-label={itemCount > 0 ? `Cart, ${itemCount} items` : "Cart"}
 		>
-			<ShoppingCart className="h-[1.125rem] w-[1.125rem] stroke-[1.75]" aria-hidden />
+			<ShoppingCart className="h-4 w-4 stroke-[1.5]" aria-hidden />
 			{itemCount > 0 && (
 				<span
 					key={itemCount}

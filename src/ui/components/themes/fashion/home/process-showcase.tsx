@@ -12,7 +12,7 @@ export function ProcessShowcase() {
 					<p className="font-nav text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
 						Our process
 					</p>
-					<h2 className="mt-1 font-display text-base font-semibold italic tracking-tight text-foreground sm:text-lg">
+					<h2 className="mt-1 font-display text-xl font-semibold italic tracking-tight text-foreground sm:text-2xl lg:text-3xl">
 						From auction floor to your door
 					</h2>
 					<p className="mt-2 text-sm leading-relaxed text-muted-foreground">

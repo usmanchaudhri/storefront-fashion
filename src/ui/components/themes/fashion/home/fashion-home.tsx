@@ -2,9 +2,7 @@ import { Suspense } from "react";
 import { Section } from "@/ui/sections/section";
 import { FashionHero } from "./fashion-hero";
 import { BestSellingBrands } from "./best-selling-brands";
-import { FashionPromoBanner } from "./fashion-promo-banner";
 import { CategoryShowcase } from "./category-showcase";
-import { FashionFeaturedRow, FashionFeaturedRowSkeleton } from "./fashion-featured-row";
 import { ProcessShowcase } from "./process-showcase";
 import { FashionTrendingRow } from "./fashion-trending-row";
 import { FashionSaleStrip } from "./fashion-sale-strip";
@@ -14,18 +12,14 @@ export function FashionHome({ channel }: { channel: string }) {
 		<>
 			<FashionHero channel={channel} />
 			<BestSellingBrands channel={channel} />
-			<FashionPromoBanner channel={channel} />
-			<CategoryShowcase channel={channel} />
-			<Suspense fallback={<FashionFeaturedRowSkeleton />}>
-				<FashionFeaturedRow channel={channel} />
-			</Suspense>
-			<ProcessShowcase />
 			<Suspense fallback={null}>
 				<FashionTrendingRow channel={channel} />
 			</Suspense>
+			<CategoryShowcase channel={channel} />
+			<ProcessShowcase />
 			<FashionSaleStrip channel={channel} />
 
-			<Section tone="muted" width="content" spacing="md" aria-label="Why secondhand">
+			<Section tone="default" width="content" spacing="md" aria-label="Why secondhand">
 				<div className="grid gap-8 sm:grid-cols-3">
 					<ValueProp
 						title="Curated quality"
