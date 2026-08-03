@@ -1,28 +1,15 @@
-import { Josefin_Sans, Libre_Baskerville, Playfair_Display } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { type ReactNode } from "react";
 import { rootMetadata } from "@/lib/seo";
 import { localeConfig } from "@/config/locale";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const libreBaskerville = Libre_Baskerville({
-	subsets: ["latin"],
-	weight: ["400", "700"],
-	variable: "--font-libre-baskerville",
-	display: "swap",
-});
-
-const playfairDisplay = Playfair_Display({
+/** Polymarket primary typeface — Inter for all BidBox UI. */
+const inter = Inter({
 	subsets: ["latin"],
 	weight: ["400", "500", "600", "700"],
-	variable: "--font-playfair",
-	display: "swap",
-});
-
-const josefinSans = Josefin_Sans({
-	subsets: ["latin"],
-	weight: ["400", "500", "600"],
-	variable: "--font-josefin",
+	variable: "--font-inter",
 	display: "swap",
 });
 
@@ -35,11 +22,9 @@ export const metadata = rootMetadata;
 export default function RootLayout(props: { children: ReactNode }) {
 	const { children } = props;
 
-	const htmlClass = `${libreBaskerville.variable} ${playfairDisplay.variable} ${josefinSans.variable} min-h-dvh`;
-
 	return (
-		<html lang={localeConfig.htmlLang} data-theme="fashion" className={htmlClass}>
-			<body className="min-h-dvh font-sans">
+		<html lang={localeConfig.htmlLang} data-theme="fashion" className={`${inter.variable} min-h-dvh`}>
+			<body className="min-h-dvh font-sans antialiased">
 				{children}
 				<SpeedInsights />
 			</body>

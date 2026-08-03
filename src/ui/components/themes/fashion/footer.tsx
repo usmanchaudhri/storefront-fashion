@@ -139,7 +139,7 @@ export async function FashionFooter({ channel }: { channel: string }) {
 				</div>
 
 				{channels?.channels ? (
-					<div className="mt-10 border-t border-border pt-8 text-muted-foreground">
+					<div className="mt-10 border-t border-white/20 pt-8 text-white/70">
 						<label className="flex flex-wrap items-center gap-2 text-sm">
 							<span>Currency</span>
 							<ChannelSelect channels={channels.channels} />
@@ -147,11 +147,9 @@ export async function FashionFooter({ channel }: { channel: string }) {
 					</div>
 				) : null}
 
-				<div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-					<p className="text-xs text-muted-foreground">{getCopyrightText(copyrightYear)}</p>
-					<p className="font-nav text-xs tracking-wide text-muted-foreground">
-						Pre-loved · Curated · Sustainable
-					</p>
+				<div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-8 sm:flex-row">
+					<p className="text-xs text-white/70">{getCopyrightText(copyrightYear)}</p>
+					<p className="font-nav text-xs tracking-wide text-white/70">Bid · Escrow · Inspect · Release</p>
 				</div>
 			</div>
 		</footer>

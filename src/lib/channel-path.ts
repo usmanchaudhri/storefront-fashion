@@ -5,6 +5,7 @@ const STORE_ROUTE_SEGMENTS = new Set([
 	"products",
 	"categories",
 	"collections",
+	"containers",
 	"cart",
 	"account",
 	"login",

@@ -12,13 +12,13 @@
 	--muted: #ffffff;
 	--accent: #ffffff;
 
-	/* --- Foregrounds (high contrast, calmer than pure black) --- */
-	--foreground: #1f1f1f;
-	--card-foreground: #1f1f1f;
-	--popover-foreground: #1f1f1f;
-	--secondary-foreground: #1f1f1f;
-	--muted-foreground: #5f5f5f;
-	--accent-foreground: #1f1f1f;
+	/* --- Foregrounds --- */
+	--foreground: #0f1419;
+	--card-foreground: #0f1419;
+	--popover-foreground: #0f1419;
+	--secondary-foreground: #0f1419;
+	--muted-foreground: #444444;
+	--accent-foreground: #0f1419;
 
 	/* --- Brand (aged rust / copper) --- */
 	--primary: #9a4b2f;
@@ -38,15 +38,15 @@
 	--input: #d6d6d6;
 	--ring: #9a4b2f;
 
-	/* --- Layout — more side breathing room on large screens --- */
+	/* --- Layout — Polymarket-width board (≈1400px) --- */
 	--radius: 0.125rem;
-	--container-content: 72rem;
-	--container-wide: 80rem;
+	--container-content: 88rem;
+	--container-wide: 96rem;
 	--container-super-wide: 100%;
 	--container-prose: 48rem;
 	--container-full: 100%;
 	--announcement-bar-height: 2rem;
-	--header-main-height: 3.5rem;
+	--header-main-height: 4.25rem;
 	--header-nav-height: 0rem;
 	--header-height: calc(var(--announcement-bar-height) + var(--header-main-height));
 	--chrome-offset: var(--header-height);
@@ -54,17 +54,18 @@
 	/* PDP gallery — room for breadcrumbs, title, price, and add-to-cart on first fold */
 	--fashion-pdp-fold-reserve: 11rem;
 
-	/* --- Typography — compact editorial scale (open, uncluttered) --- */
-	--font-sans-theme: var(--font-libre-baskerville), "Libre Baskerville", Georgia, serif;
-	--font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
-	--font-nav: var(--font-josefin), "Josefin Sans", system-ui, sans-serif;
-	--text-display: clamp(1.5rem, 1.2rem + 1.8vw, 2.25rem);
-	--text-h1: clamp(1.375rem, 1.15rem + 1.2vw, 1.875rem);
-	--text-h2: clamp(1.125rem, 1.05rem + 0.6vw, 1.375rem);
-	--text-h3: clamp(1rem, 0.975rem + 0.2vw, 1.0625rem);
-	--text-lead: 0.875rem;
-	--text-eyebrow: 0.625rem;
-	--text-body: 0.8125rem;
+	/* --- Typography — Inter (Polymarket primary typeface) --- */
+	--font-sans-theme: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+		"Segoe UI", Roboto, sans-serif;
+	--font-display: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+	--font-nav: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+	--text-display: clamp(1.75rem, 1.4rem + 1.8vw, 2.5rem);
+	--text-h1: clamp(1.5rem, 1.25rem + 1.2vw, 2.125rem);
+	--text-h2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+	--text-h3: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+	--text-lead: 1rem;
+	--text-eyebrow: 0.75rem;
+	--text-body: 1.0625rem;
 
 	/* --- Section rhythm — more whitespace --- */
 	--section-space-sm: clamp(2.5rem, 1.7rem + 3vw, 4rem);
@@ -87,63 +88,66 @@
 
 [data-theme="fashion"] body {
 	font-family: var(--font-sans-theme);
-	font-size: var(--text-body);
-	line-height: 1.7;
+	font-size: 1.0625rem;
+	line-height: 1.6;
 	font-weight: 400;
 	color: var(--foreground);
 	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 	font-feature-settings:
 		"kern" 1,
-		"liga" 1;
+		"liga" 1,
+		"cv11" 1;
+	letter-spacing: -0.011em;
 }
 
 [data-theme="fashion"] main {
 	background-color: #ffffff;
 }
 
-/* Tailwind text scale — one step down for a lighter, more open feel */
+/* BidBox text scale — bumped one step for readability */
 [data-theme="fashion"] .text-xs {
-	font-size: 0.6875rem;
+	font-size: 0.8125rem;
 	line-height: 1.4;
 }
 
 [data-theme="fashion"] .text-sm {
-	font-size: 0.75rem;
-	line-height: 1.45;
-}
-
-[data-theme="fashion"] .text-base {
-	font-size: 0.8125rem;
+	font-size: 0.9375rem;
 	line-height: 1.5;
 }
 
+[data-theme="fashion"] .text-base {
+	font-size: 1.0625rem;
+	line-height: 1.6;
+}
+
 [data-theme="fashion"] .text-lg {
-	font-size: 0.9375rem;
-	line-height: 1.45;
+	font-size: 1.1875rem;
+	line-height: 1.5;
 }
 
 [data-theme="fashion"] .text-xl {
-	font-size: 1.0625rem;
-	line-height: 1.35;
+	font-size: 1.375rem;
+	line-height: 1.4;
 }
 
 [data-theme="fashion"] .text-2xl {
-	font-size: 1.25rem;
-	line-height: 1.25;
+	font-size: 1.625rem;
+	line-height: 1.3;
 }
 
 [data-theme="fashion"] .text-3xl {
-	font-size: 1.5rem;
+	font-size: 2rem;
 	line-height: 1.2;
 }
 
 [data-theme="fashion"] .text-4xl {
-	font-size: 1.75rem;
+	font-size: 2.5rem;
 	line-height: 1.15;
 }
 
 [data-theme="fashion"] .text-5xl {
-	font-size: 2rem;
+	font-size: 3.25rem;
 	line-height: 1.1;
 }
 
@@ -159,14 +163,14 @@
 	isolation: isolate;
 }
 
-/* Extra left/right page margins */
+/* Side padding — Polymarket uses ~24px gutters, never more */
 [data-theme="fashion"] .container-prose,
 [data-theme="fashion"] .container-content,
 [data-theme="fashion"] .container-wide,
 [data-theme="fashion"] .container-super-wide,
 [data-theme="fashion"] .container-full {
-	padding-left: 1.5rem;
-	padding-right: 1.5rem;
+	padding-left: 1rem;
+	padding-right: 1rem;
 }
 
 @media (min-width: 640px) {
@@ -175,8 +179,8 @@
 	[data-theme="fashion"] .container-wide,
 	[data-theme="fashion"] .container-super-wide,
 	[data-theme="fashion"] .container-full {
-		padding-left: 2.5rem;
-		padding-right: 2.5rem;
+		padding-left: 1.5rem;
+		padding-right: 1.5rem;
 	}
 }
 
@@ -186,8 +190,8 @@
 	[data-theme="fashion"] .container-wide,
 	[data-theme="fashion"] .container-super-wide,
 	[data-theme="fashion"] .container-full {
-		padding-left: 4rem;
-		padding-right: 4rem;
+		padding-left: 2rem;
+		padding-right: 2rem;
 	}
 }
 
@@ -197,8 +201,8 @@
 	[data-theme="fashion"] .container-wide,
 	[data-theme="fashion"] .container-super-wide,
 	[data-theme="fashion"] .container-full {
-		padding-left: 5rem;
-		padding-right: 5rem;
+		padding-left: 2rem;
+		padding-right: 2rem;
 	}
 }
 
@@ -280,14 +284,37 @@
 }
 
 [data-theme="fashion"] .fashion-footer {
-	background-color: var(--background);
+	background-color: #1a7a3a;
 	background-image: none;
-	color: var(--foreground);
-	border-top: 1px solid var(--border);
+	color: #ffffff;
+	border-top: none;
+}
+
+[data-theme="fashion"] .fashion-footer p,
+[data-theme="fashion"] .fashion-footer li,
+[data-theme="fashion"] .fashion-footer span {
+	color: rgba(255, 255, 255, 0.82);
+}
+
+[data-theme="fashion"] .fashion-footer h3 {
+	color: #ffffff;
+}
+
+[data-theme="fashion"] .fashion-footer a {
+	color: rgba(255, 255, 255, 0.82);
 }
 
 [data-theme="fashion"] .fashion-footer a:hover {
-	color: var(--brand-orange-dark);
+	color: #ffffff;
+}
+
+[data-theme="fashion"] .fashion-footer .border-border,
+[data-theme="fashion"] .fashion-footer [class*="border-t"] {
+	border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+[data-theme="fashion"] .fashion-footer svg {
+	color: rgba(255, 255, 255, 0.82);
 }
 
 [data-theme="fashion"] .fashion-category-card {
@@ -515,4 +542,129 @@
 [data-theme="fashion"] .fashion-search-page [data-radix-collection-item] {
 	font-family: var(--font-sans-theme);
 	font-size: 0.8125rem;
+}
+
+/* BidBox color overrides — ensure readable text throughout */
+[data-theme="fashion"] .bidbox-home,
+[data-theme="fashion"] .bidbox-detail,
+[data-theme="fashion"] .bidbox-bid-panel {
+	/* Darken the "#8b8b8b" secondary text used across BidBox components */
+	--bidbox-text-secondary: #3d3d3d;
+	--bidbox-text-tertiary: #555555;
+}
+
+/* --- BidBox POC — Polymarket-inspired market board --- */
+@keyframes bidbox-ticker {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(-50%);
+	}
+}
+
+@keyframes bidbox-pulse-ring {
+	0% {
+		box-shadow: 0 0 0 0 rgba(26, 122, 58, 0.35);
+	}
+	70% {
+		box-shadow: 0 0 0 12px transparent;
+	}
+	100% {
+		box-shadow: 0 0 0 0 transparent;
+	}
+}
+
+@keyframes bidbox-celebrate-in {
+	0% {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+[data-theme="fashion"] .bidbox-home,
+[data-theme="fashion"] .bidbox-detail,
+[data-theme="fashion"] .bidbox-bid-panel,
+[data-theme="fashion"] .bidbox-header,
+[data-theme="fashion"] .fashion-footer {
+	font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-theme="fashion"] .bidbox-home h1,
+[data-theme="fashion"] .bidbox-home h2,
+[data-theme="fashion"] .bidbox-home h3,
+[data-theme="fashion"] .bidbox-detail h1,
+[data-theme="fashion"] .bidbox-detail h2,
+[data-theme="fashion"] .bidbox-detail h3 {
+	font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+	letter-spacing: -0.02em;
+}
+
+[data-theme="fashion"] .bidbox-ticker {
+	overflow: hidden;
+}
+
+[data-theme="fashion"] .bidbox-ticker-track {
+	animation: bidbox-ticker 28s linear infinite;
+}
+
+[data-theme="fashion"] .bidbox-topic-rail {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+[data-theme="fashion"] .bidbox-topic-rail::-webkit-scrollbar {
+	display: none;
+}
+
+[data-theme="fashion"] .bidbox-market-card {
+	box-shadow: 0 1px 2px rgba(15, 20, 25, 0.03);
+}
+
+[data-theme="fashion"] .bidbox-card-winning {
+	border-color: #86d19a !important;
+	box-shadow: 0 0 0 2px rgba(26, 122, 58, 0.15);
+}
+
+[data-theme="fashion"] .bidbox-outcome-btn:active:not(:disabled) {
+	transform: scale(0.98);
+}
+
+[data-theme="fashion"] .bidbox-heat-fill {
+	min-width: 6%;
+}
+
+[data-theme="fashion"] .bidbox-bid-pulse {
+	animation: bidbox-pulse-ring 0.7s ease-out;
+}
+
+[data-theme="fashion"] .bidbox-celebrate {
+	animation: bidbox-celebrate-in 0.35s ease-out;
+}
+
+[data-theme="fashion"] .bidbox-place-bid-btn:active {
+	transform: scale(0.98);
+}
+
+[data-theme="fashion"] .bidbox-place-bid-btn:focus-visible {
+	outline: 2px solid #1a7a3a;
+	outline-offset: 3px;
+}
+
+[data-theme="fashion"] .bidbox-header .fashion-announcement-bar {
+	background: #f7f8f6;
+	border-bottom: 1px solid #e8ebe6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-theme="fashion"] .bidbox-ticker-track,
+	[data-theme="fashion"] .bidbox-market-card {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+	}
 }

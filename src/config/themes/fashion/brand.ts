@@ -1,19 +1,19 @@
-/** Fashion theme brand configuration (B2C clothing). */
+/** BidBox theme brand configuration (clothing-container auctions). */
 
 export const fashionBrandConfig = {
-	siteName: "Klothing Fashion",
-	copyrightHolder: "Klothing Fashion",
-	organizationName: "Klothing Fashion",
-	defaultBrand: "Klothing",
-	tagline: "Pre-loved fashion, re-worn beautifully. Curated secondhand finds that feel brand new.",
+	siteName: "BidBox",
+	copyrightHolder: "BidBox",
+	organizationName: "BidBox",
+	defaultBrand: "BidBox",
+	tagline: "Clothing container auctions for Pakistan — bid, escrow, inspect, release.",
 	description:
-		"Klothing Fashion is a curated marketplace for quality secondhand clothing. Shop sustainably — new drops, timeless basics, and one-of-a-kind pieces.",
-	logoAriaLabel: "Klothing Fashion homepage",
-	titleTemplate: "%s | Klothing Fashion",
+		"BidBox is a live auction board for graded clothing containers bound for Pakistan. Highest bid wins; funds stay in escrow until delivery and third-party inspection.",
+	logoAriaLabel: "BidBox homepage",
+	titleTemplate: "%s | BidBox",
 	announcement: {
 		enabled: true,
-		message: "Pre-loved pieces, limited quantities — shop the latest drop.",
-		href: "/collections/sale",
+		message: "Live container markets — escrow held until Pakistan inspection clears.",
+		href: "/#markets",
 	},
 	social: {
 		facebook: "https://www.facebook.com/",
@@ -22,9 +22,9 @@ export const fashionBrandConfig = {
 		pinterest: "https://www.pinterest.com/",
 	},
 	contact: {
-		phone: "+1 (555) 123-4567",
-		hours: "8:00 am – 5:30 pm (Mon – Fri)",
-		addressLines: ["123 Fashion Avenue", "New York, NY 10001"],
+		phone: "+92 (21) 000-0000",
+		hours: "9:00 am – 6:00 pm (Mon – Sat)",
+		addressLines: ["BidBox Markets", "Karachi, Pakistan"],
 	},
 } as const;
 

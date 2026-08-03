@@ -19,8 +19,8 @@
  * - Red accent for destructive/sale indicators
  *
  * Typography:
- * - Geist font family (loaded via Next.js font system in layout.tsx)
- * - Font variables set on <html> element: --font-geist-sans, --font-geist-mono
+ * - Inter font family (Polymarket-matched; loaded via Next.js in layout.tsx)
+ * - Font variable on <html>: --font-inter
  */
 
 /* ============================================
@@ -68,7 +68,7 @@
 	--pdp-immersive-reserved: 9.5rem;
 
 	/* --- Typography scale (upstream Paper storefront) --- */
-	--font-display: var(--font-geist-sans), system-ui, sans-serif;
+	--font-display: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
 	--text-display: clamp(2.75rem, 1.9rem + 4.2vw, 4.5rem);
 	--text-h1: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
 	--text-h2: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);

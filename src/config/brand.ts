@@ -1,5 +1,5 @@
 /**
- * Brand configuration — Klothing Fashion storefront.
+ * Brand configuration — BidBox auction POC storefront.
  */
 
 import { fashionBrandConfig, getFashionCopyrightText } from "@/config/themes/fashion/brand";

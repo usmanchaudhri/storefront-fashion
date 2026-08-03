@@ -1,4 +1,4 @@
-import { FashionHome } from "@/ui/components/themes/fashion/home/fashion-home";
+import { BidBoxHome } from "@/ui/components/bidbox/bidbox-home";
 import { brandConfig } from "@/config/brand";
 
 export const metadata = {
@@ -9,5 +9,5 @@ export const metadata = {
 export default async function Page(props: { params: Promise<{ channel: string }> }) {
 	const { channel } = await props.params;
 
-	return <FashionHome channel={channel} />;
+	return <BidBoxHome channel={channel} />;
 }

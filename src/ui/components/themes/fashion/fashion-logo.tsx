@@ -26,14 +26,14 @@ export function FashionLogo({ channel, className, variant = "header", size = "de
 		>
 			<span
 				className={cn(
-					"font-display font-semibold italic tracking-tight",
-					isFooter && "text-lg sm:text-xl",
-					isCompact && "text-[0.9375rem] sm:text-base",
-					!isFooter && !isCompact && "text-base sm:text-lg",
+					"font-semibold tracking-tight",
+					isFooter && "text-xl sm:text-2xl",
+					isCompact && "text-lg sm:text-xl",
+					!isFooter && !isCompact && "text-2xl sm:text-3xl",
 				)}
 			>
-				<span className="text-brand-orange-dark">Klothing</span>
-				<span className="text-foreground"> Fashion</span>
+				<span className={isFooter ? "text-white" : "text-[#0f1419]"}>Bid</span>
+				<span className={isFooter ? "text-white/80" : "text-[#1a7a3a]"}>Box</span>
 			</span>
 		</LinkWithChannel>
 	);
