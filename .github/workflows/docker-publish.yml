@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 env:
-  IMAGE: azharrao/kayapure-storefront-fashion
+  IMAGE: azharrao/kayapure-storefront-bidbox
 
 jobs:
   docker:
@@ -38,7 +38,7 @@ jobs:
             ${{ env.IMAGE }}:${{ github.sha }}
           build-args: |
             NEXT_PUBLIC_SALEOR_API_URL=https://api.kayapure.com/graphql/
-            NEXT_PUBLIC_STOREFRONT_URL=https://storefront.kayapure.com
+            NEXT_PUBLIC_STOREFRONT_URL=https://bidbox.nexagent.ai
             NEXT_PUBLIC_DEFAULT_CHANNEL=channel-d2c
           cache-from: type=gha
           cache-to: type=gha,mode=max
