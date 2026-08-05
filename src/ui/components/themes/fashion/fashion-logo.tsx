@@ -1,5 +1,6 @@
 import { LinkWithChannel } from "@/ui/atoms/link-with-channel";
 import { fashionBrandConfig } from "@/config/themes/fashion/brand";
+import { BidBoxContainerMark } from "./bidbox-container-mark";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -9,9 +10,7 @@ type Props = {
 	size?: "default" | "compact";
 };
 
-/**
- * Text wordmark for fashion theme until a raster logo is added to /public.
- */
+/** Container mark + BidBox wordmark. */
 export function FashionLogo({ channel, className, variant = "header", size = "default" }: Props) {
 	const isFooter = variant === "footer";
 	const isCompact = size === "compact" && !isFooter;
@@ -21,15 +20,23 @@ export function FashionLogo({ channel, className, variant = "header", size = "de
 			href="/"
 			channel={channel}
 			prefetch={false}
-			className={cn("inline-flex shrink-0 items-center", className)}
+			className={cn("inline-flex shrink-0 items-center gap-2.5", className)}
 			aria-label={fashionBrandConfig.logoAriaLabel}
 		>
+			<BidBoxContainerMark
+				tone={isFooter ? "light" : "brand"}
+				className={cn(
+					isFooter && "h-8 w-8 sm:h-9 sm:w-9",
+					isCompact && "h-7 w-7 sm:h-8 sm:w-8",
+					!isFooter && !isCompact && "h-10 w-10 sm:h-12 sm:w-12",
+				)}
+			/>
 			<span
 				className={cn(
 					"font-semibold tracking-tight",
-					isFooter && "text-xl sm:text-2xl",
-					isCompact && "text-lg sm:text-xl",
-					!isFooter && !isCompact && "text-2xl sm:text-3xl",
+					isFooter && "text-2xl sm:text-3xl",
+					isCompact && "text-xl sm:text-2xl",
+					!isFooter && !isCompact && "text-3xl sm:text-4xl",
 				)}
 			>
 				<span className={isFooter ? "text-white" : "text-[#0f1419]"}>Bid</span>

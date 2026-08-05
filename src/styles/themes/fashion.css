@@ -46,7 +46,7 @@
 	--container-prose: 48rem;
 	--container-full: 100%;
 	--announcement-bar-height: 2rem;
-	--header-main-height: 4.25rem;
+	--header-main-height: 4.75rem;
 	--header-nav-height: 0rem;
 	--header-height: calc(var(--announcement-bar-height) + var(--header-main-height));
 	--chrome-offset: var(--header-height);
@@ -221,20 +221,19 @@
 	color: var(--brand-orange-dark);
 }
 
-/* Vintage auth links — light, editorial, not chunky CTAs */
+/* Auth buttons — sized to sit alongside the search field */
 [data-theme="fashion"] .fashion-auth-login,
 [data-theme="fashion"] .fashion-auth-signup {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	height: 1.875rem;
-	padding: 0 0.75rem;
+	height: 2.5rem;
+	padding: 0 1.125rem;
 	font-family: var(--font-nav);
-	font-size: 0.625rem;
-	font-weight: 500;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	border-radius: 0.125rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	border-radius: 0.5rem;
 	transition:
 		color 160ms ease,
 		background-color 160ms ease,
@@ -554,15 +553,6 @@
 }
 
 /* --- BidBox POC — Polymarket-inspired market board --- */
-@keyframes bidbox-ticker {
-	0% {
-		transform: translateX(0);
-	}
-	100% {
-		transform: translateX(-50%);
-	}
-}
-
 @keyframes bidbox-pulse-ring {
 	0% {
 		box-shadow: 0 0 0 0 rgba(26, 122, 58, 0.35);
@@ -602,14 +592,6 @@
 [data-theme="fashion"] .bidbox-detail h3 {
 	font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
 	letter-spacing: -0.02em;
-}
-
-[data-theme="fashion"] .bidbox-ticker {
-	overflow: hidden;
-}
-
-[data-theme="fashion"] .bidbox-ticker-track {
-	animation: bidbox-ticker 28s linear infinite;
 }
 
 [data-theme="fashion"] .bidbox-topic-rail {
@@ -661,7 +643,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	[data-theme="fashion"] .bidbox-ticker-track,
 	[data-theme="fashion"] .bidbox-market-card {
 		animation: none !important;
 		transition: none !important;

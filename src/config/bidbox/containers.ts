@@ -32,17 +32,17 @@ function endsInHours(hours: number): string {
 export const bidboxContainers: BidBoxContainer[] = [
 	{
 		id: "bb-kor-a-2401",
-		title: "40ft Mixed Streetwear — Seoul Premium",
+		title: "40ft Mixed Shoes — Seoul Premium",
 		origin: "South Korea",
 		originFlag: "KR",
 		grade: "A",
-		packing: "Vacuum-packed bales, 12 per pallet",
+		packing: "Boxed pairs on pallets, 24 cartons per pallet",
 		piecesEstimate: 18500,
 		destination: "Pakistan",
 		images: [
-			"/fashion/products/t-shirts-1.jpg",
-			"/fashion/products/jeans-1.jpg",
-			"/fashion/products/sweaters-1.jpg",
+			"/fashion/products/shoes-1.jpg",
+			"/fashion/products/shoes-2.jpg",
+			"/fashion/products/shoes-3.jpg",
 		],
 		vendor: "HanRiver Trade Co.",
 		reservePricePkr: 4_200_000,
@@ -50,9 +50,9 @@ export const bidboxContainers: BidBoxContainer[] = [
 		bidCount: 47,
 		endsAt: endsInHours(6),
 		status: "ending-soon",
-		category: "Streetwear",
+		category: "Shoes",
 		description:
-			"Curated Grade A Korean streetwear mix — denim, tees, light outerwear. Moisture-controlled packing for Karachi discharge.",
+			"Curated Grade A Korean footwear mix — running, court and lifestyle sneakers in graded size runs. Moisture-controlled packing for Karachi discharge.",
 	},
 	{
 		id: "bb-uae-b-1188",
@@ -224,7 +224,7 @@ export const bidboxTopics = [
 	"All",
 	"Live",
 	"Ending soon",
-	"Streetwear",
+	"Shoes",
 	"Denim",
 	"Vintage",
 	"Branded",

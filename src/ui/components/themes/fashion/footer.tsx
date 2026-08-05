@@ -10,7 +10,7 @@ import { getCopyrightText } from "@/config/brand";
 import { FashionLogo } from "./fashion-logo";
 
 const footerLinkClass =
-	"text-xs text-muted-foreground transition-colors duration-200 hover:text-foreground sm:text-sm";
+	"text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground sm:text-base";
 
 async function getChannels() {
 	"use cache";
@@ -48,7 +48,7 @@ function SocialLinks() {
 						className="text-muted-foreground transition-colors duration-200 hover:text-brand-orange"
 						aria-label={label}
 					>
-						<Icon className="h-[1.125rem] w-[1.125rem]" aria-hidden />
+						<Icon className="h-5 w-5" aria-hidden />
 					</a>
 				</li>
 			))}
@@ -67,7 +67,7 @@ export async function FashionFooter({ channel }: { channel: string }) {
 				<div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
 					<div className="lg:col-span-4">
 						<FashionLogo channel={channel} variant="footer" />
-						<p className="mt-4 max-w-xs text-xs leading-relaxed text-muted-foreground sm:text-sm">
+						<p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground sm:text-base">
 							{fashionBrandConfig.tagline}
 						</p>
 						<div className="mt-6">
@@ -77,7 +77,7 @@ export async function FashionFooter({ channel }: { channel: string }) {
 
 					<div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
 						<div>
-							<h3 className="mb-4 font-nav text-xs font-medium uppercase tracking-[0.15em] text-foreground">
+							<h3 className="mb-4 font-nav text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
 								Shop
 							</h3>
 							<ul className="space-y-2.5">
@@ -97,7 +97,7 @@ export async function FashionFooter({ channel }: { channel: string }) {
 						</div>
 
 						<div>
-							<h3 className="mb-4 font-nav text-xs font-medium uppercase tracking-[0.15em] text-foreground">
+							<h3 className="mb-4 font-nav text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
 								Support
 							</h3>
 							<ul className="space-y-2.5">
@@ -117,10 +117,10 @@ export async function FashionFooter({ channel }: { channel: string }) {
 						</div>
 
 						<div className="col-span-2 sm:col-span-1">
-							<h3 className="mb-4 font-nav text-xs font-medium uppercase tracking-[0.15em] text-foreground">
+							<h3 className="mb-4 font-nav text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
 								Contact
 							</h3>
-							<ul className="space-y-2.5 text-sm text-muted-foreground">
+							<ul className="space-y-2.5 text-sm text-muted-foreground sm:text-base">
 								<li>
 									<a
 										href={`tel:${contact.phone.replace(/\D/g, "")}`}
@@ -140,7 +140,7 @@ export async function FashionFooter({ channel }: { channel: string }) {
 
 				{channels?.channels ? (
 					<div className="mt-10 border-t border-white/20 pt-8 text-white/70">
-						<label className="flex flex-wrap items-center gap-2 text-sm">
+						<label className="flex flex-wrap items-center gap-2 text-sm sm:text-base">
 							<span>Currency</span>
 							<ChannelSelect channels={channels.channels} />
 						</label>
@@ -148,8 +148,8 @@ export async function FashionFooter({ channel }: { channel: string }) {
 				) : null}
 
 				<div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-8 sm:flex-row">
-					<p className="text-xs text-white/70">{getCopyrightText(copyrightYear)}</p>
-					<p className="font-nav text-xs tracking-wide text-white/70">Bid · Escrow · Inspect · Release</p>
+					<p className="text-sm text-white/80">{getCopyrightText(copyrightYear)}</p>
+					<p className="font-nav text-sm tracking-wide text-white/80">Bid · Escrow · Inspect · Release</p>
 				</div>
 			</div>
 		</footer>

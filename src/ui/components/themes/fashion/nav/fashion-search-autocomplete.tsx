@@ -110,9 +110,9 @@ export function FashionSearchAutocomplete({ channel, className, compact = false 
 			<form onSubmit={handleSubmit} className="group relative w-full">
 				<label className="relative block">
 					<span className="sr-only">Search for products</span>
-					<span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+					<span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
 						<Search
-							className="h-3.5 w-3.5 text-muted-foreground transition-colors group-focus-within:text-foreground"
+							className="h-4 w-4 text-muted-foreground transition-colors group-focus-within:text-foreground"
 							aria-hidden
 						/>
 					</span>
@@ -127,9 +127,9 @@ export function FashionSearchAutocomplete({ channel, className, compact = false 
 						placeholder="Search pieces..."
 						autoComplete="off"
 						className={cn(
-							"h-[1.875rem] w-full rounded-sm border border-border py-1.5 pl-8 pr-2.5 text-[0.6875rem] text-foreground transition-all",
+							"h-10 w-full rounded-lg border border-border py-2 pl-10 pr-3 text-sm text-foreground transition-all",
 							"placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring",
-							compact && "sm:text-[0.6875rem]",
+							compact && "sm:text-sm",
 						)}
 					/>
 				</label>

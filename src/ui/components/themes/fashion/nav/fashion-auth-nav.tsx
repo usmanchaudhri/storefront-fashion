@@ -7,8 +7,8 @@ import { UserMenu } from "@/ui/components/nav/components/user-menu/user-menu";
 function AuthNavSkeleton() {
 	return (
 		<div className="flex items-center gap-2">
-			<span className="inline-block h-7 w-12 animate-pulse rounded-sm bg-secondary" />
-			<span className="inline-block h-7 w-14 animate-pulse rounded-sm bg-secondary" />
+			<span className="inline-block h-10 w-[4.5rem] animate-pulse rounded-lg bg-secondary" />
+			<span className="inline-block h-10 w-[5.5rem] animate-pulse rounded-lg bg-secondary" />
 		</div>
 	);
 }

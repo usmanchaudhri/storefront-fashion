@@ -37,7 +37,7 @@ export async function FashionHeader({ channel }: { channel: string }) {
 							<FashionSearchBar
 								channel={channel}
 								compact
-								className="w-full max-w-[14rem] min-[950px]:max-w-[16rem]"
+								className="w-full max-w-[16rem] min-[950px]:max-w-[20rem]"
 							/>
 						</div>
 						<Suspense fallback={<AuthNavSkeleton />}>
